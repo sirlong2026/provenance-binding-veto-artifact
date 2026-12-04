@@ -1,0 +1,28 @@
+{
+  "title": "Reproduction artifact for \"Provenance-Linked Evidence and Binding Veto: Auditability Gains Without Grounded-Correctness Gains\"",
+  "description": "<p>Reproduction artifact for the manuscript <em>Provenance-Linked Evidence and Binding Veto: Auditability Gains Without Grounded-Correctness Gains</em>.</p><p>The study is an exploratory 60-claim mechanism study of scientific claim verification after a forced context reset, using the SciFact dataset and a local Qwen2.5-7B-Instruct backbone. The artifact contains the frozen analysis configurations and prompts, the runner, scoring, attribution, power-analysis and audit scripts, the test suite (156 tests plus 12 subtests), the recomputed score table and integrity checks, the exact McNemar power analysis, the 20-claim citation audit summary, the reproduction check record, and the manuscript source.</p><p>Every file listed in <code>SHA256SUMS.txt</code> passes <code>sha256sum -c</code> on a clean clone. Re-scoring from the frozen run records reproduces the released score and integrity files byte for byte.</p><p>The frozen run records themselves are not redistributed because they contain SciFact-derived evidence text whose redistribution requires a separate rights review.</p>",
+  "creators": [
+    {
+      "name": "Huang, Wensheng",
+      "orcid": "0009-0004-5845-6665",
+      "affiliation": "School of Intelligent Engineering, Nanjing Open University, Nanjing 211200, China"
+    }
+  ],
+  "upload_type": "software",
+  "access_right": "open",
+  "license": {
+    "id": "CC-BY-4.0"
+  },
+  "keywords": [
+    "scientific claim verification",
+    "provenance",
+    "auditability",
+    "evidence ledger",
+    "binding veto",
+    "LLM agents",
+    "SciFact",
+    "reproducibility artifact"
+  ],
+  "version": "V1.002",
+  "language": "eng"
+}
