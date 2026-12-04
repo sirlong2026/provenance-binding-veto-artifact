@@ -1,0 +1,6 @@
+model: qwen2.5:7b-instruct-q4_K_M
+url: http://127.0.0.1:11435/api/chat
+temperature: 0
+seed: 20261126
+num_predict: 1024
+num_ctx: 8192

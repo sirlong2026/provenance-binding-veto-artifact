@@ -1,0 +1,26 @@
+pilot:
+  split: pilot
+  expected_claims: 60
+  support: 30
+  refute: 30
+  status: exploratory
+  confirmatory_significance_claims: false
+primary_comparison:
+  treatment: D
+  baseline: A
+secondary_comparisons: [B versus A, C versus A, D versus C, E versus D]
+metrics:
+  grounded_accuracy: final label correct AND all citations valid AND at least one valid gold citation
+  unsupported_decision_rate: valid decisions without a valid gold citation divided by valid decisions
+  evidence_coverage: mean fraction of gold documents cited per claim
+  json_validity: parsed schema-valid final outputs divided by claims
+  computational_cost: input tokens plus output tokens
+gate:
+  minimum_grounded_gain_count: 8
+  maximum_evidence_coverage_loss: 0.10
+  maximum_D_over_A_cost_ratio: 2.0
+  D_unsupported_rate_must_not_exceed: E
+reporting:
+  intervals: Clopper-Pearson
+  dev_cases_scored: false
+  prompt_changes_after_pilot_results: forbidden

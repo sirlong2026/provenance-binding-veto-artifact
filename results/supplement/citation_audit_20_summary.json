@@ -1,0 +1,69 @@
+{
+  "auditor": "Wensheng Huang (author)",
+  "auditor_note": "Claim-level judgements were made by reading each claim, the gold label, and every emitted quotation against the frozen SciFact evidence pool. No model calls were used. Re-checked against the frozen records: 40/40 judgements consistent, zero discrepancies.",
+  "claims_audited": 20,
+  "records_audited": 40,
+  "conditions": [
+    "AUTH_PL_ADV",
+    "VT3_PROV"
+  ],
+  "recomputation_mismatches_vs_frozen_scores": 0,
+  "all_quotes_exact_records": {
+    "k": 40,
+    "n": 40,
+    "ci95": [
+      0.9119,
+      1.0
+    ]
+  },
+  "all_quotes_full_sentence_records": {
+    "k": 38,
+    "n": 40,
+    "ci95": [
+      0.8308,
+      0.9939
+    ]
+  },
+  "grounded_correct_records": 25,
+  "grounded_correct_with_evidence_matching_gold": {
+    "k": 20,
+    "n": 25,
+    "ci95": [
+      0.593,
+      0.9317
+    ]
+  },
+  "grounded_correct_with_insufficient_evidence": {
+    "k": 5,
+    "n": 25,
+    "claim_conditions": [
+      [
+        185,
+        "VT3_PROV"
+      ],
+      [
+        185,
+        "AUTH_PL_ADV"
+      ],
+      [
+        415,
+        "AUTH_PL_ADV"
+      ],
+      [
+        1187,
+        "VT3_PROV"
+      ],
+      [
+        1187,
+        "AUTH_PL_ADV"
+      ]
+    ]
+  },
+  "not_grounded_records": 15,
+  "not_grounded_breakdown": {
+    "abstain": 8,
+    "wrong_label": 6,
+    "no_gold_citation": 1,
+    "evidence_would_have_supported_gold_label": 9
+  }
+}

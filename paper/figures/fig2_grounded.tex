@@ -1,0 +1,38 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.98\linewidth,
+  height=6.2cm,
+  ybar,
+  bar width=9pt,
+  ymin=0, ymax=100,
+  ylabel={Grounded correctness (\%)},
+  symbolic x coords={VT0-NATIVE,VT1-CURRENT-LEDGER,VT2-NO-PROV,VT3-PROV,VT4-RESTORED,AUTH-NL-ADV,AUTH-NL-VETO,AUTH-PL-ADV,AUTH-PL-VETO},
+  xtick=data,
+  xticklabel style={rotate=45, anchor=east, font=\scriptsize},
+  ymajorgrids=true,
+  grid style={dotted},
+  error bars/y dir=both,
+  error bars/y explicit,
+  error bars/error bar style={black},
+  tick label style={font=\scriptsize},
+]
+\addplot[fill=black!25, draw=black] coordinates {
+(VT0-NATIVE, 48.3333) += (0, 13.2721) -= (0, 13.1020)
+(VT1-CURRENT-LEDGER, 56.6667) += (0, 12.7452) -= (0, 13.4257)
+(VT2-NO-PROV, 56.6667) += (0, 12.7452) -= (0, 13.4257)
+(VT3-PROV, 55.0000) += (0, 12.8778) -= (0, 13.3881)
+(VT4-RESTORED, 56.6667) += (0, 12.7452) -= (0, 13.4257)
+(AUTH-NL-ADV, 66.6667) += (0, 11.6464) -= (0, 13.3539)
+(AUTH-NL-VETO, 58.3333) += (0, 12.5986) -= (0, 13.4496)
+(AUTH-PL-ADV, 68.3333) += (0, 11.4091) -= (0, 13.2893)
+(AUTH-PL-VETO, 58.3333) += (0, 12.5986) -= (0, 13.4496)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Grounded correctness out of 60 claims per condition, with two-sided 95\%
+Clopper--Pearson intervals. Intervals overlap widely, which is the visual form of
+the detectable-effect limit discussed in the text.}
+\label{fig:grounded}
+\end{figure}

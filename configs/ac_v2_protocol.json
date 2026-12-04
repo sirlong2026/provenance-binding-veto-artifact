@@ -1,0 +1,68 @@
+{
+  "version": 2,
+  "name": "verification_transport_and_authority_constrained_ledger",
+  "status": "pilot_authorized",
+  "created_date": "2026-11-29",
+  "authorization": {
+    "pilot_approved_date": "2026-11-29",
+    "pilot_scope": "60-claim v2 canonical worker pilot only",
+    "downstream_authorized": false,
+    "stage2_authorized": false
+  },
+  "base_protocol": "configs/ac_protocol.json",
+  "base_protocol_sha256": "aaedd1275ab5604a22af5b0eb97c9cc3ca1ac86f1cc21ffb2fa924c54b30495b",
+  "prompts_path": "configs/ac_prompts.json",
+  "prompts_sha256": "d2dec184e234eb7e081c9b5533fefb8767f7af992932f9b18a7118d892bb55eb",
+  "model_config_path": "configs/ac_model.yaml",
+  "model_config_sha256": "b64a5899f0e6f7ec6e5739c70f89bace7afb8c7fcd6f4d577f8328a18534f0dd",
+  "evidence_version": "scifact-official-release-2021",
+  "worker_decode": {
+    "api": "ollama_chat",
+    "format": "ollama_schema_object",
+    "schema_strategy": "evidence_pool_bound",
+    "locator_format": "doc_id:sentence_index",
+    "quote_contract": "complete_source_sentence",
+    "citation_quote_contract": "complete_source_sentence",
+    "relation_values": ["NEUTRAL", "SUPPORT", "REFUTE"],
+    "verification_status_values": ["verified", "uncertain"],
+    "additional_properties": false
+  },
+  "canonical_reuse": {
+    "worker_from_v1": false,
+    "native_verifier_from_v1": true
+  },
+  "pilot": {
+    "split": "pilot",
+    "expected_claims": 60,
+    "authorized": true,
+    "output_dir": "results/ac_v2/pilot"
+  },
+  "downstream": {
+    "authorized": false,
+    "requires": [
+      "pilot_gate_pass",
+      "explicit_user_approval"
+    ]
+  },
+  "stage2": {
+    "split": "full",
+    "expected_claims": 300,
+    "authorized": false,
+    "requires": [
+      "v2_downstream_complete",
+      "separate_explicit_user_approval"
+    ]
+  },
+  "retry_policy": "transport_failures_only",
+  "silent_repairs": false,
+  "gate": {
+    "min_schema_valid_rate": 0.95,
+    "min_fully_convertible_rate": 0.8,
+    "min_nonempty_ledger_rate": 0.8,
+    "required_accepted_ledger_quote_exact_rate": 1.0,
+    "required_accepted_citation_quote_exact_rate": 1.0,
+    "max_retryable_failure_rate": 0.0,
+    "decision_on_pass": "ELIGIBLE_FOR_EXPLICIT_DOWNSTREAM_APPROVAL",
+    "decision_on_fail": "NO_GO_V2"
+  }
+}

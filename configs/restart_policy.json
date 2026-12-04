@@ -1,0 +1,12 @@
+{
+  "forced_restarts_per_case": 1,
+  "trigger": "after_worker_initial",
+  "clear_chat_history": true,
+  "clear_worker_implicit_memory": true,
+  "discard_worker_initial_verdict": true,
+  "discard_worker_initial_rationale": true,
+  "persist_in_CDE": ["evidence_id", "quote", "relation", "verification_status"],
+  "verifier_blind_to": ["worker_verdict", "worker_rationale", "worker_ledger"],
+  "critic_authority": "advisory_only",
+  "finalizer_veto_rule": "copy_verifier_verdict_and_citations_when_approved_is_false"
+}

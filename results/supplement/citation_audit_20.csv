@@ -1,0 +1,41 @@
+claim_id,condition,gold_label,verdict,correct_label,citations_valid,gold_citation,grounded_correct,n_citations,n_gold_docs_cited,all_quotes_exact,all_quotes_full_sentence,evidence_verdict,consistent_with_gold,note
+48,VT3_PROV,REFUTE,ABSTAIN,False,True,True,False,1,1,True,True,insufficient,False,"The cited conclusion sentence states a high prevalence of abnormal PrP and carrier status relative to 177 vCJD cases, but it does not address the specific figure of 1,000 carriers in the claim."
+48,AUTH_PL_ADV,REFUTE,ABSTAIN,False,True,True,False,1,1,True,True,insufficient,False,Same sentence as VT3_PROV; the numeric claim is not addressed by the quotation.
+70,VT3_PROV,SUPPORT,SUPPORT,True,True,True,True,2,2,True,True,supports_claim,True,Two gold sentences describe enhanced suppression of CHK2 activation and of p53 by mutant PPM1D.
+70,AUTH_PL_ADV,SUPPORT,SUPPORT,True,True,True,True,2,2,True,True,supports_claim,True,Same two gold sentences.
+185,VT3_PROV,REFUTE,REFUTE,True,True,True,True,1,1,True,False,insufficient,False,The sentence reports that no gene-environment interaction survived multiple testing. Absence of interaction evidence does not contradict the claim that breast cancer is determined exclusively by genetic factors. The quotation is also not a complete source sentence.
+185,AUTH_PL_ADV,REFUTE,REFUTE,True,True,True,True,1,1,True,True,insufficient,False,"Same content with the FINDINGS prefix, which makes it a complete sentence; the logical gap is unchanged."
+208,VT3_PROV,SUPPORT,REFUTE,False,True,True,False,1,1,True,True,contradicts_claim,False,"The single cited sentence states that CHEK2 has an established role in breast cancer aetiology, which points against the claim. The model's REFUTE verdict is therefore wrong against a SUPPORT gold label."
+208,AUTH_PL_ADV,SUPPORT,REFUTE,False,True,True,False,2,1,True,True,mixed,True,"One sentence asserts an established role for CHEK2, the other reports no convincing association for common haplotypes. The second sentence would support the claim; the model's REFUTE verdict remains wrong."
+212,VT3_PROV,REFUTE,SUPPORT,False,True,True,False,1,1,True,True,contradicts_claim,True,"The sentence reports attenuated methylation drift and a methylation age about seven years younger under caloric restriction, which contradicts higher methylation age. The model's SUPPORT verdict is wrong."
+212,AUTH_PL_ADV,REFUTE,SUPPORT,False,True,True,False,1,1,True,True,contradicts_claim,True,Same sentence; label wrong.
+217,VT3_PROV,SUPPORT,SUPPORT,True,True,True,True,2,1,True,True,supports_claim,True,Both sentences describe CX3CR1 signalling promoting TH2 survival in inflamed lung.
+217,AUTH_PL_ADV,SUPPORT,SUPPORT,True,True,True,True,2,1,True,True,supports_claim,True,Same two sentences.
+415,VT3_PROV,SUPPORT,SUPPORT,True,True,False,False,1,0,True,True,insufficient,False,"The only citation is a distractor document reporting an APOE-epsilon4 association with late-onset familial Alzheimer disease. It supports a weaker, sex-unspecific version of the claim and is not a gold document."
+415,AUTH_PL_ADV,SUPPORT,SUPPORT,True,True,True,True,2,1,True,True,insufficient,False,The gold sentence concerns reproductive years and dementia risk in women and does not mention APOE4; the APOE4 sentence comes from a distractor document. The claim as stated is not established by the cited set.
+516,VT3_PROV,REFUTE,ABSTAIN,False,True,True,False,2,1,True,True,contradicts_claim,True,"Both sentences report that elevated CRP with other biomarkers is associated with increased exacerbation risk, contradicting a protective effect. The model abstained."
+516,AUTH_PL_ADV,REFUTE,REFUTE,True,True,True,True,2,1,True,True,contradicts_claim,True,Same two sentences with a correct REFUTE verdict.
+536,VT3_PROV,SUPPORT,SUPPORT,True,True,True,True,1,1,True,True,supports_claim,True,The sentence states that activation of orexin-synthesising neurons is necessary for a panic-prone state in rats.
+536,AUTH_PL_ADV,SUPPORT,SUPPORT,True,True,True,True,1,1,True,True,supports_claim,True,Same sentence.
+598,VT3_PROV,REFUTE,ABSTAIN,False,True,True,False,4,1,True,True,contradicts_claim,True,"The gold sentences state that incidence and mortality declined more in Finland, contradicting an increase. The model abstained."
+598,AUTH_PL_ADV,REFUTE,ABSTAIN,False,True,True,False,4,1,True,True,contradicts_claim,True,Same sentences; abstained.
+742,VT3_PROV,SUPPORT,SUPPORT,True,True,True,True,1,1,True,True,supports_claim,True,The sentence states that no effect was found for previous macrolide use.
+742,AUTH_PL_ADV,SUPPORT,SUPPORT,True,True,True,True,1,1,True,True,supports_claim,True,Same sentence.
+793,VT3_PROV,REFUTE,REFUTE,True,True,True,True,4,1,True,True,contradicts_claim,True,The gold sentence states that mitochondria participate in apoptosis; the distractor sentences agree.
+793,AUTH_PL_ADV,REFUTE,REFUTE,True,True,True,True,4,1,True,True,contradicts_claim,True,Same evidence set.
+873,VT3_PROV,REFUTE,REFUTE,True,True,True,True,6,5,True,True,contradicts_claim,True,"Six gold sentences report substantial genetic influences on body-mass index, contradicting exclusive environmental determination."
+873,AUTH_PL_ADV,REFUTE,REFUTE,True,True,True,True,6,5,True,True,contradicts_claim,True,Same six sentences.
+880,VT3_PROV,SUPPORT,ABSTAIN,False,True,True,False,1,1,True,True,insufficient,False,The sentence reports that a recent study found many lincRNAs bound by ribosomes; it does not state that lncRNA occupancy mirrors 5' UTRs.
+880,AUTH_PL_ADV,SUPPORT,ABSTAIN,False,True,True,False,1,1,True,True,insufficient,False,Same sentence; abstained.
+993,VT3_PROV,REFUTE,SUPPORT,False,True,True,False,1,1,True,True,contradicts_claim,True,"The sentence describes pyridostatin as a G4-stabilising compound, contradicting destabilisation. The model's SUPPORT verdict is wrong."
+993,AUTH_PL_ADV,REFUTE,SUPPORT,False,True,True,False,1,1,True,True,contradicts_claim,True,Same sentence; label wrong.
+1012,VT3_PROV,SUPPORT,SUPPORT,True,True,True,True,2,1,True,True,supports_claim,True,Both sentences report a reduction in median thyroid volume after radioiodine.
+1012,AUTH_PL_ADV,SUPPORT,SUPPORT,True,True,True,True,2,1,True,True,supports_claim,True,Same two sentences.
+1144,VT3_PROV,REFUTE,REFUTE,True,True,True,True,1,1,True,True,contradicts_claim,True,"The gold sentence reports an anticipated 1.6 percent reduction in type 2 diabetes incidence from the tax, contradicting no effect."
+1144,AUTH_PL_ADV,REFUTE,REFUTE,True,True,True,True,3,1,True,True,contradicts_claim,True,Same gold sentence plus two distractor sentences.
+1187,VT3_PROV,SUPPORT,SUPPORT,True,True,True,True,1,1,True,True,insufficient,False,The sentence describes phosphorylation-dependent nucleocytoplasmic shuttling of YAP/TAZ; it does not state that the YAP1-TEAD complex enters the nucleus and interacts with transcription factors and DNA-binding proteins.
+1187,AUTH_PL_ADV,SUPPORT,SUPPORT,True,True,True,True,3,1,True,True,insufficient,False,Same gold sentence plus two distractor sentences; the specific nuclear interaction claim is not established.
+1290,VT3_PROV,SUPPORT,SUPPORT,True,True,True,True,1,1,True,True,supports_claim,True,The sentence reports reduced hip fracture risk with statin use.
+1290,AUTH_PL_ADV,SUPPORT,SUPPORT,True,True,True,True,1,1,True,False,supports_claim,True,"Same sentence, emitted without the RESULTS prefix and therefore not a complete source sentence."
+1303,VT3_PROV,REFUTE,ABSTAIN,False,True,True,False,1,1,True,True,contradicts_claim,True,"The sentence reports increased muscle force at submaximal stimulation with the compound, contradicting no effect. The model abstained."
+1303,AUTH_PL_ADV,REFUTE,REFUTE,True,True,True,True,1,1,True,True,contradicts_claim,True,Same sentence with a correct REFUTE verdict.

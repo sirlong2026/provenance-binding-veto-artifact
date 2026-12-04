@@ -1,0 +1,21 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  node distance=6mm,
+  box/.style={draw, rectangle, align=left, inner sep=4pt, text width=0.86\linewidth},
+  arrow/.style={-Latex, thick}
+]
+\node[box] (s1) {Stage 1 precursor pilot, conditions A--E, 60 claims\\\textit{Continuation Gate: $D-A=+5<8$, decision DO NOT EXPAND}};
+\node[box, below=of s1] (v1) {Mechanism conditions under protocol v1, same 60 claims and same nine arms\\\textit{Output-contract failure: 28/60 ledgers convertible; grounded 1--2/60; decision REVIEW\_STAGE1\_BEFORE\_STAGE2}};
+\node[box, below=of v1] (am) {Recorded amendment, protocol v2\\\textit{Evidence-pool-bound worker schema, normalized locators, complete-source-sentence quotations}};
+\node[box, below=of am] (s2) {Stage 2 rerun, 544 new model calls, native verifier reused from v1\\\textit{Reported results; VT0 is 29/60 in both executions}};
+\draw[arrow] (s1) -- (v1);
+\draw[arrow] (v1) -- (am);
+\draw[arrow] (am) -- (s2);
+\end{tikzpicture}
+\caption{Three executions on the same 60 claims, including the recorded protocol
+amendment. The version-1 execution and its audit are retained in the artifact and
+excluded from all reported results.}
+\label{fig:stages}
+\end{figure}

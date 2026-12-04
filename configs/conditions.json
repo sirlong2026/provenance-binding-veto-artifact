@@ -1,0 +1,10 @@
+{
+  "order": ["A", "B", "C", "D", "E"],
+  "conditions": {
+    "A": {"name": "chat_memory", "persistent_ledger": false, "review_role": null, "review_can_veto": false, "calls": 2},
+    "B": {"name": "chat_memory_verifier", "persistent_ledger": false, "review_role": "verifier", "review_can_veto": true, "calls": 3},
+    "C": {"name": "persistent_ledger", "persistent_ledger": true, "review_role": null, "review_can_veto": false, "calls": 2},
+    "D": {"name": "persistent_ledger_verifier", "persistent_ledger": true, "review_role": "verifier", "review_can_veto": true, "calls": 3},
+    "E": {"name": "persistent_ledger_critic", "persistent_ledger": true, "review_role": "critic", "review_can_veto": false, "calls": 3}
+  }
+}

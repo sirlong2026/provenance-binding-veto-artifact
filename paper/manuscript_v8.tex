@@ -1,0 +1,1420 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,longtable,array}
+\usepackage{seqsplit}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+\emergencystretch=2em
+
+% Internal drafting markers. Remove only after the corresponding work is complete.
+\newcommand{\draftmark}[1]{\textcolor{blue}{\textbf{[DRAFT: #1]}}}
+
+\title{Provenance-Linked Evidence and Binding Veto:\\
+Auditability Gains Without Grounded-Correctness Gains}
+
+\author{Wensheng Huang\\
+School of Intelligent Engineering, Nanjing Open University, Nanjing 211200, China\\
+\texttt{wensheng.huang@njou.edu.cn} \quad ORCID: 0009-0004-5845-6665}
+\date{Working draft v8 dated 4 December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We report an exploratory 60-claim mechanism study of scientific claim
+verification after a forced context reset. A precursor pilot first tested
+persistent evidence state and review authority; its continuation Gate failed,
+so the original 300-claim stage was not run. An earlier execution of the same nine conditions under a first protocol
+version failed an output-contract gate because only 28 of 60 worker ledgers
+were fully convertible; the worker output contract was amended, the canonical
+worker and all conditions were rerun, and the earlier execution is retained in
+the artifact but excluded from the reported results. We then used the same
+frozen 60 claims, evidence pools, and local Qwen2.5-7B-Instruct Q4\_K\_M
+backbone, under one frozen prompt set and one frozen scoring rule, to run five
+evidence-transport conditions, four finalizer-authority conditions, and repeat
+controls. Adding provenance to a semantic-only ledger increased the
+number of outputs with fully valid citations from 57 to 58 and mean gold-document
+coverage from 0.8833 to 0.9167, but grounded correctness was 33 versus 34 out of
+60. Restoring raw evidence alongside provenance removed all six
+binary-to-ABSTAIN transitions seen with provenance alone, yet four label reversals
+remained. Binding veto was more disruptive: it reduced grounded correctness from
+41 to 35 with the provenance ledger visible and from 40 to 35 without it. Five
+correct REFUTE decisions were mechanically overwritten by ABSTAIN in both veto
+conditions because the blinded verifier marked them unapproved despite valid
+gold citations. In a post hoc contrast that was not prespecified, adding an
+advisory finalizer with access to the worker draft raised grounded correctness
+from 33 to 41 out of 60, with eight discordant pairs in favour and none
+against (exact $p=0.0078$), while both binding-veto arms fell back to 35. The study therefore supports a boundary claim: provenance improves evidence
+auditability without improving final correctness, advisory finalization is
+where the measured gain appears, and binding veto converts a verifier's
+abstention policy into a final reliability loss.
+All analyses are exploratory; exact paired tests are unadjusted, and no 300-claim
+expansion is claimed.
+\end{abstract}
+
+\noindent\textbf{Draft status.}
+\draftmark{This is a paper working draft, not a submission-ready manuscript.}
+The precursor pilot and the downstream mechanism study are generated from frozen
+run files and deterministic scoring code. The downstream study reuses the same
+60 claims and adds provenance transport and authority contrasts; scoring and
+mechanism attribution make zero model calls. All analyses are exploratory, and
+no significance or expansion claim is made. In-text citations and bibliographic
+fields were checked against official publisher or release pages; the
+machine-readable verification record is \texttt{paper/reference\_evidence.json}.
+
+\section{Introduction}
+\label{sec:introduction}
+
+Scientific claim verification requires a system to connect a claim-level decision
+to evidence that actually supports that decision.
+A plausible label alone does not establish grounded reliability:
+the supporting passage must be identified, its wording must be reproduced
+faithfully, and the evidence must be relevant to the claim.
+In agent-based workflows, these requirements can become fragile when a system
+relies on conversational memory and the conversation is compacted, truncated,
+or lost.
+
+Forced context reset creates a controlled version of this failure mode.
+After an initial decision has been drafted, the reset removes chat history and
+worker-local implicit memory.
+The experiment then asks whether information stored outside the conversation,
+and whether an additional review role with explicitly separated authority,
+changes the reliability of the final decision.
+This design is a controlled proxy for context compression or session loss.
+It is not evidence about every real scientific workflow, and it does not
+establish a general guarantee for longitudinal research sessions.
+
+The study separates three mechanisms.
+First, a semantic evidence ledger preserves quotations and relations across the
+reset; a provenance-linked representation additionally preserves normalized
+locators, source hashes, and a schema version.
+Second, a blinded verifier checks the claim and evidence without seeing the
+worker's verdict or rationale and returns an approval flag.
+Third, the finalizer either treats that check as advisory or is mechanically
+bound to an unapproved verifier output.
+The transport conditions isolate what evidence representation reaches the
+verifier, while the authority conditions isolate whether the same verifier has
+binding consequences for the final decision.
+The data, evidence pool, backbone, and decoding configuration remain fixed.
+
+\paragraph{Research questions.}
+The study addresses three questions:
+\begin{enumerate}[leftmargin=*,itemsep=0.25em]
+  \item Does adding provenance to a semantic-only evidence ledger improve
+        citation auditability and grounded correctness relative to the same
+        ledger without provenance?
+  \item Does restoring raw evidence alongside provenance repair verdict changes
+        caused by ledger-only presentation?
+  \item Does binding veto amplify verifier errors or abstentions relative to
+        advisory use of the same verifier, with and without ledger visibility?
+\end{enumerate}
+These questions are motivated by work on retrieved external context, persistent
+agent memory, and iterative self-feedback
+\citep{lewis2020rag,park2023generative,packer2023memgpt,madaan2023selfrefine}.
+The present contribution is their controlled intersection under forced restart,
+not a claim to have invented evidence ledgers, verification gates, or critics.
+
+\paragraph{Contributions.}
+The study makes three contributions:
+\begin{enumerate}[leftmargin=*,itemsep=0.25em]
+  \item provenance-linked evidence raises citation validity and gold-document
+        coverage while leaving grounded correctness unchanged, which separates
+        auditability from correctness as design objectives;
+  \item advisory finalization with access to the worker draft is the only
+        condition that raised grounded correctness here, while binding the same
+        verifier's abstentions removed that gain; and
+  \item claim-level attribution of dependency blocks, verdict transport,
+        citation selection, verifier miscalibration, and mechanically enforced
+        veto effects makes each change auditable at the level of individual
+        claims.
+\end{enumerate}
+The second contribution rests on a post hoc contrast that was not
+prespecified. The empirical contribution is a boundary account, not a new
+architecture or a claim that provenance or multi-role review is generally
+ineffective.
+
+\paragraph{Scope boundary.}
+This is a controlled stress test rather than a new architecture.
+The study does not compare a single model with a general multi-agent
+architecture, and it does not test online retrieval, tool failures, multiple
+backbones, cross-task generalization, or user trust.
+The 20-claim repeat control checks observed run-to-run disagreement only; it
+does not establish deterministic behavior.
+
+\section{Related Work and Positioning}
+\label{sec:related}
+
+\subsection{Claim verification and evidence-grounded evaluation}
+
+SciFact frames scientific claim verification as claim entailment over scientific
+abstracts \citep{wadden2020scifact}. Related extensions cover open-domain
+verification \citep{wadden2022scifactopen}, weak supervision with full-document
+context \citep{wadden2022multivers}, and the effect of knowledge-source choice
+\citep{vladika2024knowledgesources}. Broader benchmarks such as FEVER
+\citep{thorne2018fever} and HoVer \citep{jiang2020hover} address fact extraction
+and multi-hop claims, which this study does not cover. Fine-grained factual
+evaluation goes beyond label agreement: FActScore measures atomic factual
+precision in long-form generation \citep{min2023factscore,ji2023hallucinationsurvey},
+and verifiability research evaluates whether generated statements are supported
+by cited evidence \citep{liu2023verifiability}.
+The present metric follows this concern by requiring both a correct binary label
+and valid, gold-linked quotations. A correct label alone is not treated as
+evidence-grounded reliability.
+
+\subsection{External state, verification, and criticism}
+
+Retrieval-augmented generation supplies retrieved documents as external context
+\citep{lewis2020rag}, while agent memory systems retain and retrieve information
+across interactions
+\citep{park2023generative,packer2023memgpt,jiang2024lostinthemiddle,jiang2023llmlingua}.
+These works make external state a familiar design element; they do not by themselves answer the
+specific contrast between an explicit evidence ledger and conversational memory
+after a controlled reset.
+
+Iterative self-feedback is another established mechanism
+\citep{madaan2023selfrefine,wu2024keycondition}.
+At the same time, intrinsic self-correction can fail to improve reasoning without
+external feedback \citep{huang2024selfcorrect}. Black-box consistency checks
+\citep{manakul2023selfcheckgpt} and research-and-revise systems \citep{gao2023rarr}
+are further alternatives; neither separates evidence transport from finalizer
+authority in the way tested here. The present protocol therefore
+separates the evidence available to the verifier from the worker's conclusion.
+In the Stage 1 pilot, the blinded verifier has binding veto authority while the
+critic advises only; the downstream study reuses one verifier and contrasts
+advisory with binding use of its output. Multi-role agent systems such as MetaGPT
+demonstrate role-specialized communication
+\citep{hong2024metagpt,qian2024chatdev,wu2023autogen}, but role count alone is not
+treated here as independent validation. AutoGen is cited as an arXiv preprint.
+
+\subsection{The increment tested here}
+
+The contribution is the controlled intersection, not a new component: one fixed
+evidence pool, one backbone, exactly one reset in every condition, semantic and
+provenance-linked ledger views, raw-evidence restoration, a blinded verifier,
+and advisory versus binding use of the same verifier output. The increment is a
+paired boundary report that separates evidence auditability from final
+correctness and identifies how authority converts verifier behavior into final
+outcomes. The paper does not claim that prior work lacks external memory,
+provenance, verification, or criticism, and it does not rank general agent
+architectures.
+
+\subsection{Positioning matrix}
+
+The matrix summarizes representative verified sources and the present controlled
+contrast. It is a positioning aid, not a systematic review.
+
+\begingroup
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}p{0.19\linewidth}p{0.23\linewidth}p{0.25\linewidth}p{0.25\linewidth}@{}}
+\caption{Positioning matrix based on representative verified sources.}
+\label{tab:gap-matrix}\\
+\toprule
+\textbf{Strand} & \textbf{Representative contribution} & \textbf{Question tested here} & \textbf{Increment of this study} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Strand} & \textbf{Representative contribution} & \textbf{Question tested here} & \textbf{Increment of this study} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Scientific claim verification & Gold claim--evidence annotations and entailment & Does grounding survive a forced reset? & Paired conditions with exact citation checks. \\
+Retrieval and external memory & Retrieved documents, memory streams, or tiered memory & Which explicit evidence fields persist? & Semantic and provenance-linked ledger views are separated. \\
+Verification and self-correction & Iterative feedback and independent checking & Do blindness and binding veto change reliability? & The same blinded verifier is used under advisory and binding authority. \\
+Multi-role agents & Role-specialized communication & Is additional review independently validating? & Verifier output is separated from finalizer authority and mechanically audited. \\
+This study & Exactly one reset in every condition & When does auditability diverge from correctness? & A paired boundary and claim-level attribution, not an architecture ranking. \\
+\end{longtable}
+\endgroup
+
+\section{Methods}
+\label{sec:methods}
+
+\subsection{Study design and controlled boundary}
+\label{sec:design}
+
+The study reports three executions on the same 60 claims.
+Stage 1 was a five-condition precursor pilot (A--E) that tested persistent
+state and review authority under a joint continuation Gate.
+Its Gate failed, so the original 300-claim stage was not run.
+An intermediate execution of the nine mechanism conditions under a first
+protocol version failed an output-contract gate and was followed by a recorded
+protocol amendment (Section~\ref{sec:amendment}).
+Stage 2 is the exploratory downstream mechanism study reported here: it reuses
+the frozen canonical worker outputs of the amended protocol and adds
+evidence-transport and finalizer-authority contrasts without changing the v2
+prompts, scoring rules, claim IDs, or evidence pools.
+Each downstream condition is aligned on the same 60 claims, and repeat rows are
+analyzed separately.
+\input{figures/fig1_stages.tex}
+The design varies evidence representation and decision authority, not the
+backbone, evidence pool, evidence order, label mapping, or forced-restart
+schedule. It uses familiar components to estimate their separate behavior under
+one explicitly controlled failure mode.
+
+\subsection{Stage 1 precursor conditions A--E}
+\label{sec:conditions}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Executed experimental conditions. Calls count model invocations per claim.}
+\label{tab:conditions}
+\begin{tabularx}{\linewidth}{@{}c>{\raggedright\arraybackslash}p{0.25\linewidth}cc>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Condition} & \textbf{State available after restart} & \textbf{Review role} & \textbf{Calls} & \textbf{Authority / contrast} \\
+\midrule
+A & None & None & 2 & Baseline: no persistent evidence ledger and no review role. \\
+B & None & Blinded verifier & 3 & Verifier can veto; isolates a gate without persistent evidence state. \\
+C & Structured evidence ledger & None & 2 & Persistent state without a review role; A versus C isolates state. \\
+D & Structured evidence ledger & Blinded verifier & 3 & Verifier can veto; D versus A is the sole primary comparison. \\
+E & Structured evidence ledger & Non-veto critic & 3 & Critic advises only; compares advisory feedback with the D gate. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The prespecified decomposition is as follows.
+A versus C is the state contrast.
+A versus B is the contrast of a verification gate without persistent state.
+C versus D is the incremental contrast of a verifier when persistent state
+is present.
+D versus A is the only primary paired comparison and is the contrast used by the
+continuation Gate.
+D versus E is a prespecified secondary contrast used to check whether D's
+unsupported decision rate is no worse than E's.
+Any further decomposition, including the three-call structure of D relative to
+the two-call C condition, is secondary and does not replace the primary D versus
+A contrast.
+B and E are mechanism controls rather than competing primary systems.
+
+\subsection{Forced restart}
+\label{sec:restart}
+
+Every condition received the same claim, the same ordered evidence pool, and
+the same initial task instructions.
+After the initial draft was produced, the orchestration layer executed
+exactly one forced restart for that case.
+The restart cleared all chat history and any worker-local implicit state.
+No conversational messages, worker rationale, or worker verdict were carried
+across the reset unless the condition explicitly supplied an allowed external
+artifact.
+
+The second call in A is a restarted worker with neither the initial output nor a
+ledger. In B and D, the second call is a blinded verifier receiving only the claim
+and evidence pool; the third call is a finalizer receiving the initial worker
+draft and the independent verifier result as explicit structured inputs. In C,
+the second call is a restarted worker receiving only the persisted ledger. In E,
+the second call is a critic receiving the worker draft and ledger, and the third
+call is a finalizer receiving the worker draft, critic advice, and ledger. Thus,
+the reset clears conversational history and implicit state in every condition;
+any information supplied later is an explicit, condition-specific artifact.
+For B, D, and E, the third call supplies the condition-specific verifier or
+critic feedback under the authority rules in
+Section~\ref{sec:verifier-critic}.
+The forced reset is identical across conditions and is a controlled proxy for
+context compression or conversational session loss.
+It is not a model of every possible real workflow failure.
+
+\subsection{Structured evidence ledger}
+\label{sec:ledger}
+
+External persistent state in this study means only a structured evidence ledger.
+It does not mean a complete task queue, an asset graph, or a reproduction of any
+prior agent framework.
+Each ledger record contains exactly the following conceptual fields:
+\begin{itemize}[leftmargin=*,itemsep=0.15em]
+  \item \texttt{evidence\_id}: the identifier of the evidence abstract in the
+        frozen evidence pool;
+  \item \texttt{quote}: the exact passage offered as evidence for the claim;
+  \item \texttt{relation}: SUPPORT, REFUTE, or NEUTRAL, using the study's
+        SUPPORT/CONTRADICT-to-SUPPORT/REFUTE mapping; and
+  \item \texttt{verification\_status}: \texttt{verified} or \texttt{uncertain}.
+\end{itemize}
+The ledger is serialized and stored outside the conversation before the restart.
+It is the only worker state allowed to survive the reset in conditions C--E.
+No other task state or free-form conversational rationale is implicitly preserved.
+The schema and vocabulary are frozen in \texttt{configs/prompts.json} and
+\texttt{configs/restart\_policy.json}.
+
+\subsection{Blinded verifier and non-veto critic}
+\label{sec:verifier-critic}
+
+The verifier in B and D is blinded to the worker's verdict and rationale.
+It receives the claim and the material required for an independent evidence
+check, but not the worker's decision or the worker's reasoning for that decision.
+This blinding separates the verifier's evidence judgment from endorsement of the
+worker's conclusion.
+The verifier has final veto authority over an unsupported decision.
+Its input is exactly the claim and the ordered evidence pool; the worker verdict,
+rationale, and ledger are excluded. It returns an independent SUPPORT, REFUTE, or
+ABSTAIN verdict with citations and a boolean \texttt{approved} flag. The flag is
+false for insufficient or ambiguous evidence, abstention, or invalid citations.
+When it is false, the finalizer must copy the verifier's verdict and citations;
+the orchestration layer mechanically enforces this rule if the finalizer attempts
+to override it.
+
+The critic in E receives a separate feedback role under the same backbone and
+decoding configuration.
+It may identify weaknesses or suggest changes, but it has no final veto.
+Its feedback is advisory, and final acceptance remains with the finalizer rather
+than the critic.
+This distinction is essential: an additional model call is not treated as
+independent validation unless the role is blinded and given veto authority.
+The verifier and critic are therefore analyzed as different mechanisms,
+not as interchangeable instances of multi-agent review.
+
+\subsection{Stage 2 downstream mechanism conditions}
+\label{sec:v2-downstream}
+
+The downstream study reuses the canonical worker output for each of the same
+60 claims. Its transport conditions change only what the verifier sees after
+the reset (Table~\ref{tab:v2-transport}). VT0 reuses the canonical native
+verifier without a new call. VT1--VT3 present ledger-only views; VT4 restores
+the raw ordered evidence pool and adds the provenance ledger. The provenance
+view preserves semantic ledger fields while adding a normalized evidence
+locator, source SHA-256, and evidence-schema version. VT2 removes those
+provenance fields but preserves the same semantic content and order.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Stage 2 evidence-transport conditions. Every condition uses the same 60 claims.}
+\label{tab:v2-transport}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{0.43\linewidth}c>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Condition} & \textbf{Evidence view} & \textbf{New calls} & \textbf{Role} \\
+\midrule
+VT0\_NATIVE & Raw evidence pool; no ledger & 0 & Native verifier reused. \\
+VT1\_CURRENT\_LEDGER & Current semantic ledger & 1 & Ledger transport baseline. \\
+VT2\_NO\_PROV & Semantic ledger without provenance & 1 & Control for VT3. \\
+VT3\_PROV & Provenance-linked ledger & 1 & Provenance treatment. \\
+VT4\_RESTORED & Raw evidence plus provenance ledger & 1 & Context-restoration diagnostic. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The authority conditions hold the VT3 verifier fixed and vary only ledger
+visibility to the finalizer and whether the verifier is advisory or binding
+(Table~\ref{tab:v2-authority}). NL hides the ledger from the finalizer; PL shows
+the provenance ledger. In ADV conditions the finalizer retains authority. In VETO
+conditions, an \texttt{approved=false} verifier output mechanically replaces a
+disagreeing finalizer output. Thus, the authority contrasts reuse the same
+verifier judgment rather than confounding authority with a new reviewer call.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Stage 2 finalizer-authority conditions.}
+\label{tab:v2-authority}
+\begin{tabularx}{\linewidth}{@{}lccX@{}}
+\toprule
+\textbf{Condition} & \textbf{Ledger visible} & \textbf{Authority} & \textbf{Paired contrast} \\
+\midrule
+AUTH\_NL\_ADV & No & Advisory & Control for AUTH\_NL\_VETO. \\
+AUTH\_NL\_VETO & No & Binding & NL veto versus NL advisory. \\
+AUTH\_PL\_ADV & Yes & Advisory & Control for AUTH\_PL\_VETO. \\
+AUTH\_PL\_VETO & Yes & Binding & PL veto versus PL advisory. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The three prespecified downstream contrasts are VT3 versus VT2,
+AUTH\_PL\_VETO versus AUTH\_PL\_ADV, and AUTH\_NL\_VETO versus
+AUTH\_NL\_ADV. Exact two-sided McNemar tests are reported as descriptive
+exploratory summaries without multiplicity adjustment. All 60 claims remain in
+the primary denominator, including claims 179 and 971, whose canonical worker
+output could not be converted and whose downstream calls were dependency-blocked.
+A 20-claim subset was repeated once under each authority condition; these repeat
+rows never enter the primary contrasts. The downstream stage used 544 new model
+calls. Scoring and the subsequent mechanism attribution used zero model calls.
+
+\subsection{Protocol amendment and prior execution}
+\label{sec:amendment}
+
+The nine mechanism conditions and the three primary contrasts were first
+executed under protocol version 1 (\path{configs/ac_protocol.json}, SHA-256
+\seqsplit{aaedd1275ab5604a22af5b0eb97c9cc3ca1ac86f1cc21ffb2fa924c54b30495b}),
+which already defined the same transport and authority arms, the same 20-claim
+repeat control, and the same primary contrasts, on the same 60 claims and with
+the same prompt file (\path{configs/ac_prompts.json}). That execution
+recorded 29 grounded-correct cases for VT0 but only one or two out of 60 for
+every ledger-based condition, with mean gold-document coverage 0.0333, and its
+decision record is \texttt{REVIEW\_STAGE1\_BEFORE\_STAGE2}. The stored audit
+attributes the collapse to the worker output contract rather than to the
+mechanisms: only 28 of 60 worker ledgers were fully convertible, 29 failed
+validation, 27 ledger quotations were not exact source sentences, two evidence
+identifiers were unknown, and ledger entry types were mixed.
+
+We therefore amended the worker output contract in protocol version 2
+(\path{configs/ac_v2_protocol.json}, SHA-256
+\seqsplit{9ff63a4d2cb18345f83b00aca6dec844881b9c538db69ffea0559ded0d6f11c0}):
+the worker schema is bound to the frozen evidence pool, locators are normalized
+to \texttt{doc\_id:sentence\_index}, quotations must be complete source
+sentences, and relation and verification-status values are closed enumerations.
+The canonical worker was rerun under the amended contract, the native verifier
+was reused from the version-1 canonical run, and every transport, authority, and
+repeat record was regenerated. The amended protocol carries its own engineering
+gate, fixed before the rerun: schema validity at least 0.95, full convertibility
+at least 0.80, exact ledger and citation quotations at 1.0, and no retryable
+failures. The rerun passed with schema validity 0.9667, full convertibility
+0.9667, and exact quotation rates of 1.0.
+
+Two consequences are reported rather than hidden. First, the amendment followed
+observation of the version-1 outcomes, so Stage 2 is exploratory and carries no
+preregistered confirmatory claim. Second, the version-1 execution and its audit
+are retained in the artifact and are excluded from all reported results; VT0 is
+identical in both executions, 29 of 60, because the native verifier was reused,
+which anchors the two runs to each other. The Stage 1 pilot used a different
+prompt file (\path{configs/prompts.json}) from the mechanism runs
+(\path{configs/ac_prompts.json}), so Stage 1 counts and Stage 2 counts are not
+directly comparable even though both are scored by the same frozen scoring
+function.
+
+\subsection{SciFact sampling and split isolation}
+\label{sec:sampling}
+
+Only SciFact was used in this version \citep{wadden2020scifact,allenai_scifact_release}.
+The task is binary: SUPPORT remains SUPPORT, and CONTRADICT is mapped to REFUTE.
+NEI claims and ambiguous cases are excluded.
+Multi-evidence claims are retained.
+The sampling design has two stages.
+
+First, a 100-claim subset was drawn from the official SciFact development set
+of 300 claims using 50/50 stratification: 50 SUPPORT and 50 CONTRADICT.
+This 100-claim subset was then partitioned into three disjoint groups:
+20 prompt-development claims, 60 pilot claims, and 20 held-out development claims.
+The three groups have mutually exclusive claim IDs.
+Thus, the 20/60/20 allocation is a partition of the 50/50 subset,
+not a split in which 20 claims are taken from each label or in which the full
+300-claim development set is used for evaluation.
+The 60-claim pilot contains 30 SUPPORT and 30 CONTRADICT claims.
+The 20 prompt-development claims are used to freeze instructions and run
+the pipeline smoke test, but do not enter any score or Gate statistic.
+
+Second, only after the pilot meets every continuation threshold and the formal
+plan is preregistered, full-study inference may use the frozen 300-claim ID set:
+the 20 held-out development claims plus 280 claims drawn from the official
+SciFact training set.
+The full-study ID set is stratified as 150 SUPPORT and 150 CONTRADICT.
+The 20 held-out development claims remain isolated until that formal stage.
+No pilot claim was used for prompt tuning or error-driven prompt revision,
+and the held-out 20 claims were not used for the pilot Gate.
+The downstream mechanism study also uses only the same 60 pilot claims; it does
+not consume the held-out 20 claims or the frozen 300-claim full-study ID set.
+Its separate authorization sidecar records \texttt{stage2\_authorized=false}.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Frozen SciFact sampling and isolation.}
+\label{tab:sampling}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.23\linewidth}cc>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Stage / partition} & \textbf{SUPPORT} & \textbf{CONTRADICT} & \textbf{Source and use} \\
+\midrule
+Official dev pool & 124 & 64 & Official dev 300; 112 NEI excluded from the study subset. \\
+50/50 study subset & 50 & 50 & Stratified draw from official dev 300. \\
+Prompt development & 10 & 10 & 20 mutually exclusive dev IDs; prompt freezing and smoke test only; never scored. \\
+Pilot & 30 & 30 & 60 mutually exclusive dev IDs; exploratory evaluation and Gate. \\
+Held-out dev & 10 & 10 & 20 mutually exclusive dev IDs; reserved for the post-Gate full study. \\
+Full study & 150 & 150 & 20 held-out dev plus 280 official train; ID set frozen, inference contingent on Gate and preregistration. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The dev-derived split uses seed 20261126 and sorted claim IDs within each label;
+the full-study train sample uses seed 20261127. The source archive SHA-256 is
+\seqsplit{11c621288d41ac144d29b13b0f8503b3820b7d6e8b1f6ff24dff335c196d76be}.
+Frozen manifest and configuration hashes are recorded in
+\texttt{results/artifact\_hashes.json}.
+All condition runs use the same frozen claim manifests and the same
+claim-to-evidence mapping.
+
+\subsection{Fixed evidence pool}
+\label{sec:evidence-pool}
+
+For each claim, the evidence pool contains all gold evidence abstracts plus
+exactly two semantically near distractor abstracts.
+Distractors are ranked by cosine similarity between local
+\texttt{all-MiniLM-L6-v2} embeddings of the claim and document text, excluding all
+gold documents; ties are broken by ascending document ID. The embedding snapshot
+is \seqsplit{c9745ed1d9f207416be6d2e6f8de32d1f16199bf}.
+All conditions receive the same pool in the same order: gold documents first,
+then the two selected distractors.
+For a multi-evidence claim, the pool may contain more than three abstracts;
+the study does not discard such claims or reduce them to a single gold passage.
+The two distractors are a fixed property of the claim's evidence pool, not two
+additional model calls.
+
+This design holds the evidence input constant across conditions.
+It evaluates verification and state persistence under a fixed candidate pool,
+not retrieval robustness.
+There is no online retrieval, and retrieval or tool failures are outside
+the study's scope.
+The selection rule, evidence order, and evidence manifest are frozen before the
+pilot.
+
+\subsection{Model, prompting, and execution}
+\label{sec:model}
+
+All worker, verifier, and critic roles use the same local backbone:
+Qwen2.5-7B-Instruct with Q4\_K\_M quantization through Ollama
+\citep{qwen2025qwen25technicalreport,ollama_qwen25_7b}.
+Decoding temperature is set to zero, the generation seed to 20261126, the output
+limit to 1,024 tokens, and the context window to 8,192 tokens for every role and
+call. JSON mode is enabled and execution is serial.
+The checkpoint, quantization, prompt templates, system instructions, output
+limits, evidence order, and sampling manifests are frozen before the pilot.
+A and C make two model calls per claim; B, D, and E make three.
+The downloaded model digest is
+\texttt{845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e}.
+The execution runtime was Ollama 0.40.18 on CPU under Windows 11, using an AMD
+Ryzen 7 8845HS with 16 logical processors. The general fingerprint file records
+0.40.16, whereas both endpoint startup logs identify 0.40.18, matching the
+installed client; this version-record discrepancy is reported rather than
+rewriting a frozen artifact. The full recorded fingerprint is in
+\texttt{results/runtime\_fingerprint.json}, and the downstream server record is
+in \texttt{results/ac\_v2/ollama\_stderr.log}.
+
+Prompts were frozen using only the 20 prompt-development claims and the
+engineering smoke test.
+Pilot outputs were not used to tune prompts.
+Any later protocol change would be recorded as an amendment, and affected data
+would be rerun under the amended protocol rather than silently mixed with
+earlier runs.
+A resume-policy amendment was introduced after condition A: it changes only
+interruption recovery, not prompts, model calls, or scoring. Condition A did not
+require a resume, so its records remain valid; later conditions carry explicit
+retryability metadata.
+
+The execution record retains per-call logs, prompts and outputs, token counts,
+latency, and cost accounting for every claim and condition.
+Cost is computed from the same frozen accounting convention across all
+conditions, so that the additional verifier or critic call is not hidden.
+Local monetary inference cost is zero; the computational-cost proxy is total
+input plus output tokens. Token counts from completed calls are retained even
+when later output parsing fails. A transport failure with no returned token
+counts contributes zero recorded tokens and remains visible as an error.
+Resume is restricted to transport failures. Malformed JSON, schema violations,
+and output truncation are model failures: they remain in the run file and count
+as invalid decisions rather than being retried until a valid output is obtained.
+For legacy checkpoints without an explicit retryability flag, a call-level error
+is treated as a transport failure and the absence of such an error as a model
+failure.
+
+\subsection{Metrics and operational definitions}
+\label{sec:metrics}
+
+\paragraph{Grounded accuracy (primary outcome).}
+For claim $i$ in condition $c$, let $\hat{y}_{i,c}$ be the final binary label,
+let $y_i$ be the gold label, let $\mathcal{E}_i^{\mathrm{gold}}$ be the set of
+gold evidence identifiers, and let $\mathcal{R}_{i,c}$ be the set of evidence
+items cited in the final output.
+Let $\mathrm{ValidIDsAndQuotes}_{i,c}$ indicate that every cited identifier
+exists in the frozen evidence pool and every quoted span is a valid quotation
+from its cited abstract under the prespecified matching rule.
+Then the grounded-correct indicator is
+\begin{equation}
+  g_{i,c} =
+  \mathbf{1}\!\left[
+    \hat{y}_{i,c}=y_i
+    \;\land\;
+    \mathcal{R}_{i,c}\cap\mathcal{E}_i^{\mathrm{gold}}\neq\varnothing
+    \;\land\;
+    \mathrm{ValidIDsAndQuotes}_{i,c}
+  \right].
+\end{equation}
+Grounded accuracy is
+\begin{equation}
+  \mathrm{GA}_{c}=\frac{1}{60}\sum_{i=1}^{60}g_{i,c}
+\end{equation}
+for each 60-claim condition in either stage.
+Each condition's grounded accuracy is reported with a two-sided 95\%
+Clopper--Pearson interval \citep{clopper1934}.
+A case is grounded-correct only if the final label is correct, at least one
+gold evidence item is cited, and all cited IDs and quotes are valid.
+A correct label with no gold citation, a nonexistent evidence ID, or an invalid
+quotation does not count as grounded-correct.
+
+\paragraph{Unsupported decision rate.}
+This is the prespecified fraction of valid SUPPORT or REFUTE decisions with no
+valid citation to any gold document. Invalid verdicts, including ABSTAIN and
+malformed outputs, are outside this denominator. A valid decision citing only a
+distractor is unsupported even if its label is correct. Verifier vetoes that
+yield ABSTAIN therefore affect evidence coverage and grounded accuracy but not
+the unsupported-decision-rate denominator.
+The Stage 1 Gate requires D's unsupported decision rate to be no worse than E's;
+lower is the intended direction, and equality is permitted.
+The rate is reported with a two-sided 95\% Clopper--Pearson interval when its
+denominator is nonzero.
+
+\paragraph{Evidence coverage.}
+For claim $i$ in condition $c$, evidence coverage is
+$|\mathcal{R}_{i,c}^{\mathrm{valid,gold}}|/|\mathcal{E}_i^{\mathrm{gold}}|$,
+where the numerator counts distinct gold documents with at least one valid
+citation. Condition coverage is the mean of this quantity over all 60 claims in
+either stage, including zero for missing or invalid citations. The Stage 1 Gate
+compares D's coverage with A's coverage and permits a loss of at most 10
+percentage points.
+Decision coverage, the fraction yielding a valid SUPPORT or REFUTE verdict, is
+reported separately with a two-sided 95\% Clopper--Pearson interval and is not
+the Gate coverage metric. Automated RAG evaluation frameworks such as RAGAs
+\citep{es2024ragas} score retrieval and generation jointly; the measures here are
+narrower and retain the underlying counts.
+
+\paragraph{Repair and damage.}
+Using paired claim-level records, a repair is a transition from an initial
+worker output that is not grounded-correct to a final output that is
+grounded-correct; damage is the reverse transition. Both use the same grounded-
+correct rule and all 60 claims as the denominator. An unparseable initial output
+is not grounded-correct. Changes between two non-grounded outputs or two grounded
+outputs are neither repairs nor damage.
+Repairs and damages are reported as counts with the full 60-claim denominator,
+not as selected-case percentages.
+
+\paragraph{Decision accuracy.}
+Final-label accuracy is reported separately as
+$\frac{1}{60}\sum_i \mathbf{1}[\hat{y}_{i,c}=y_i]$.
+It is not a substitute for grounded accuracy.
+Label-specific summaries retain the 30 SUPPORT and 30 CONTRADICT
+denominators. JSON validity is the fraction of runs with a parseable final
+object satisfying the required role schema; it is reported with a two-sided
+95\% Clopper--Pearson interval.
+
+\paragraph{Cost.}
+Reported cost includes total tokens, mean tokens per claim, model calls per
+claim, total measured latency, and mean latency per claim.
+The Stage 1 Gate cost ratio is D's total cost divided by A's total cost under the
+frozen accounting convention and must not exceed two.
+Token counts and latency are reported alongside the zero local monetary cost.
+The treatment of failed calls follows the frozen execution contract above.
+
+\paragraph{Paired reporting.}
+The downstream estimates are the three prespecified paired contrasts in
+grounded correctness out of 60, accompanied by evidence coverage, valid-decision
+coverage, citation validity, and token cost. The Stage 1 D-minus-A Gate estimate
+is reported separately as precursor context. Condition summaries use the same
+denominator and show numerator and denominator alongside percentages.
+Claim-level transitions are retained so improvements, regressions, and unchanged
+cases can be audited.
+
+\subsection{Analysis and interpretation limits}
+\label{sec:analysis}
+
+Both stages are exploratory.
+They estimate effect direction and expose engineering failure modes, not
+confirmatory significance. The three downstream exact McNemar
+\citep{mcnemar1947} p-values are unadjusted and are reported only as descriptive paired summaries; none is used
+to claim a confirmed population effect. No significance test substitutes for a
+continuation decision. The Stage 1 Gate is a local continuation rule, not a
+binary conclusion about the presence or absence of an effect
+\citep{wasserstein2016asa}. The downstream analysis emphasizes paired counts,
+coverage, decision coverage, citation validity, and claim-level attribution.
+
+The full 300-claim study was not authorized because the pilot Gate failed.
+It remains a contingent future stage that would require a separately
+preregistered protocol, the isolated 20 held-out development claims, and 280
+official training claims.
+Its uncertainty-reporting and hypothesis-testing conventions would need to be
+specified before any such stage begins.
+The downstream mechanism study did not authorize this 300-claim stage; its
+sidecar explicitly records \texttt{stage2\_authorized=false}.
+% Internal note, not printed: do not import confirmatory language into the
+% pilot or treat the failed Gate as evidence of equivalence.
+
+\subsection{Citation auditability audit}
+\label{sec:citation-audit}
+
+Grounded correctness is a scripted rule: a correct label, at least one cited
+gold document, and valid identifiers and quotations. It does not by itself show
+that a reader can establish the label from the cited sentences. We therefore
+audited 20 of the 60 claims in two conditions, VT3\_PROV and AUTH\_PL\_ADV,
+giving 40 records. Claims were selected deterministically: ten SUPPORT and ten
+REFUTE claims, mixing grounded-correct and non-grounded cases under
+AUTH\_PL\_ADV, taken by even stride over claim identifiers; claims 179 and 971
+were excluded because their canonical worker output was not convertible. For
+each record we recomputed the grounded-correct rule from the raw run files,
+checked whether every emitted quotation is an exact span of the cited abstract
+and whether it is a complete source sentence, and judged whether the cited
+sentences, read together, establish the claim. The audit used no model calls.
+Selection, recomputation, and judgement records are in
+\texttt{results/supplement/}.
+\section{Preregistration and Gate}
+\label{sec:preregistration}
+
+\subsection{Status and freeze order}
+\label{sec:prereg-status}
+
+This section records the frozen local protocol; it is not evidence of a public
+preregistration \citep{nosek2018preregistration}.
+Before the pilot, the claim manifests, evidence manifest, prompts, ledger
+schema, restart policy, output contract, scoring script, and cost convention
+were frozen and hashed. The model digest and runtime fingerprint were recorded
+at execution. Pilot scores were generated without changing those artifacts in
+response to observed outcomes.
+The downstream authorization was stored in a separate sidecar so the embedded
+60-claim pilot fingerprint remained unchanged. The sidecar records
+\texttt{authorized=true} and \texttt{stage2\_authorized=false}; it authorizes
+the downstream mechanism study and repeat controls but explicitly does not
+authorize Stage 2. Two digests are reported because they answer different
+questions. The content digest is computed by canonicalising the parsed JSON
+with sorted keys and compact separators, without ASCII escaping, as in the
+runner's stable-digest function; it is
+\seqsplit{51871acb31db7bebcdef61ab759b8e37542209076f3a75086cdca4fdbd85259e}.
+The byte digest of the stored file is
+\seqsplit{867ba8c8f2752942dc4d78a84ed73c5395dd8729c9470a6ce78a2408b8e0add9}.
+Both were recomputed from the released sidecar and agree with the recorded
+values; the earlier discrepancy arose from comparing the content digest with
+a byte digest.
+
+The full 300-claim study was not authorized because the pilot Gate failed.
+Its 20 held-out development claims and 280 official training claims remain
+unused for inference, balanced as 150 SUPPORT and 150 CONTRADICT.
+
+\subsection{Prespecified continuation Gate}
+\label{sec:gate}
+
+D versus A is the sole primary comparison for continuation.
+All four criteria below must be satisfied simultaneously.
+Thresholds are decision rules, not observed effects.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Prespecified pilot Gate and observed decision.}
+\label{tab:gate}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.31\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Criterion} & \textbf{Prespecified threshold} & \textbf{Observed value / status} \\
+\midrule
+Grounded correctness, D versus A & D exceeds A by at least 8 grounded-correct cases out of 60 & $+5/60$; fail \\
+Coverage loss, D versus A & Loss in mean gold-document evidence coverage is at most 10 percentage points & $-0.0967$; pass (D coverage is higher) \\
+Cost, D versus A & D's cost is at most $2\times$ A's cost & $1.524\times$; pass \\
+Unsupported decisions, D versus E & D's unsupported decision rate is no worse than E's & $16.4\%$ versus $29.3\%$; pass \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Equivalently, for pilot grounded-correct counts $G_D$ and $G_A$, the first
+criterion requires $G_D-G_A\geq 8$ out of 60.
+For coverage rates $C_D$ and $C_A$, the second criterion requires
+$C_A-C_D\leq 0.10$.
+For frozen-convention costs $K_D$ and $K_A$, the third criterion requires
+$K_D/K_A\leq 2$.
+For unsupported decision rates $U_D$ and $U_E$, the fourth criterion requires
+$U_D\leq U_E$.
+All comparisons use paired claim-level outputs and the same frozen scoring code.
+
+\subsection{Decision outcomes}
+\label{sec:gate-outcomes}
+
+A passing Gate would have required a separate full-study protocol and
+preregistration before running the 300-claim evaluation.
+An observed failure instead blocks expansion. This is a stop-expansion decision,
+not a deletion of the pilot. Prompts and scoring rules were not revised in
+response to the observed 60 pilot outcomes. Any redesigned protocol would
+require a new, independently sampled study and a separate amendment record; it
+cannot be presented as the frozen pilot. The decision record preserves the
+failing values and distinguishes a continuation decision from a stopping
+decision.
+
+The decision retains the negative pilot result.
+However, a small exploratory pilot is not sufficient on its own to support a
+strong negative claim or a confirmatory conclusion.
+The recorded decision is \textbf{DO NOT EXPAND}: the grounded-correctness gain
+criterion failed, while the coverage, cost, and unsupported-rate criteria
+passed. The pilot and all failed values are retained. Prompts and scoring rules
+were not revised in response to the observed outcomes.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Downstream completeness and condition summaries}
+
+The downstream files contain 300 transport records, 240 authority records, and
+80 repeat records on the same 60 claims. Valid outputs numbered 292, 232, and
+80, respectively. Every invalid primary record was dependency-blocked by the
+unconvertible canonical worker outputs for claims 179 and 971; there were no
+remaining retryable transport failures and no malformed model outputs in the
+downstream stage. The stage used 544 new model calls. Canonical reuse, payload
+reconstruction, verifier blinding, repeat isolation, and mechanical veto
+enforcement all passed the independent integrity checks.
+
+Tables~\ref{tab:v2-transport-results} and \ref{tab:v2-authority-results} report
+the condition summaries. Brackets give two-sided 95\% Clopper--Pearson intervals
+for grounded correctness. ``Valid citations'' means that every emitted citation
+has a known document identifier and an exact quotation; ``valid decisions''
+counts SUPPORT or REFUTE outputs. Direct tokens exclude the reused canonical
+calls and exclude scoring.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Evidence-transport results on 60 claims.}
+\label{tab:v2-transport-results}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{0.22\linewidth}cc>{\raggedright\arraybackslash}p{0.12\linewidth}r@{}}
+\toprule
+\textbf{Condition} & \textbf{Grounded / 60 [95\% CI]} & \textbf{\shortstack{Valid\\citations /60}} & \textbf{\shortstack{Valid\\decisions /60}} & \textbf{\shortstack{Gold\\coverage}} & \textbf{\shortstack{Direct\\tokens}} \\
+\midrule
+VT0\_NATIVE & 29 [35.2, 61.6] & 52 & 53 & 0.7967 & 0 \\
+VT1\_CURRENT\_LEDGER & 34 [43.2, 69.4] & 54 & 52 & 0.8500 & 36,812 \\
+VT2\_NO\_PROV & 34 [43.2, 69.4] & 57 & 52 & 0.8833 & 36,102 \\
+VT3\_PROV & 33 [41.6, 67.9] & 58 & 49 & 0.9167 & 51,701 \\
+VT4\_RESTORED & 34 [43.2, 69.4] & 58 & 57 & 0.9167 & 125,214 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Finalizer-authority results on 60 claims. All arms reuse the VT3 verifier.}
+\label{tab:v2-authority-results}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{0.22\linewidth}cc>{\raggedright\arraybackslash}p{0.12\linewidth}r@{}}
+\toprule
+\textbf{Condition} & \textbf{Grounded / 60 [95\% CI]} & \textbf{\shortstack{Valid\\citations /60}} & \textbf{\shortstack{Valid\\decisions /60}} & \textbf{\shortstack{Gold\\coverage}} & \textbf{\shortstack{Direct\\tokens}} \\
+\midrule
+AUTH\_NL\_ADV & 40 [53.3, 78.3] & 57 & 54 & 0.9167 & 114,714 \\
+AUTH\_NL\_VETO & 35 [44.9, 70.9] & 58 & 49 & 0.9333 & 113,946 \\
+AUTH\_PL\_ADV & 41 [55.0, 79.7] & 58 & 54 & 0.9500 & 143,742 \\
+AUTH\_PL\_VETO & 35 [44.9, 70.9] & 58 & 49 & 0.9500 & 143,266 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\caption{Decision coverage, JSON validity, and unsupported decision rate as
+counts over their denominators, with two-sided 95\% Clopper--Pearson intervals.
+The unsupported-rate denominator is the number of valid decisions in that
+condition. VT1 to VT4 abbreviate the transport arms and NL and PL denote the
+no-ledger and provenance-ledger authority arms.}
+\label{tab:coverage-validity}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.12\linewidth}XXX@{}}
+\toprule
+\textbf{Condition} & \textbf{Decision coverage [95\% CI]} & \textbf{JSON validity [95\% CI]} & \textbf{Unsupported rate [95\% CI]} \\
+\midrule
+VT0 & 53/60 [77.4, 95.2] & 60/60 [94.0, 100.0] & 9/53 [8.1, 29.8] \\
+VT1 & 52/60 [75.4, 94.1] & 58/60 [88.5, 99.6] & 5/52 [3.2, 21.0] \\
+VT2 & 52/60 [75.4, 94.1] & 58/60 [88.5, 99.6] & 5/52 [3.2, 21.0] \\
+VT3 & 49/60 [69.6, 90.5] & 58/60 [88.5, 99.6] & 3/49 [1.3, 16.9] \\
+VT4 & 57/60 [86.1, 99.0] & 58/60 [88.5, 99.6] & 3/57 [1.1, 14.6] \\
+NL\_ADV & 54/60 [79.5, 96.2] & 58/60 [88.5, 99.6] & 2/54 [0.5, 12.7] \\
+NL\_VETO & 49/60 [69.6, 90.5] & 58/60 [88.5, 99.6] & 2/49 [0.5, 14.0] \\
+PL\_ADV & 54/60 [79.5, 96.2] & 58/60 [88.5, 99.6] & 1/54 [0.0, 9.9] \\
+PL\_VETO & 49/60 [69.6, 90.5] & 58/60 [88.5, 99.6] & 1/49 [0.1, 10.9] \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\input{figures/fig2_grounded.tex}
+\subsection{Prespecified downstream contrasts}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\caption{Paired grounded-correct contrasts out of 60 claims. Discordant pairs
+are treatment-only versus control-only. Exact two-sided McNemar p-values are
+unadjusted; Bonferroni-adjusted values multiply each p-value by three, the
+number of prespecified contrasts.}
+\label{tab:v2-contrasts}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.30\linewidth}rrrrrr@{}}
+\toprule
+\textbf{Contrast} & \textbf{Treat.} & \textbf{Ctrl.} & \textbf{Diff.} & \textbf{Discordant} & \textbf{Exact $p$} & \textbf{Bonferroni $p$} \\
+\midrule
+VT3\_PROV versus VT2\_NO\_PROV & 33 & 34 & $-1/60$ & 1 / 2 & 1.0000 & 1.0000 \\
+AUTH\_PL\_VETO versus AUTH\_PL\_ADV & 35 & 41 & $-6/60$ & 0 / 6 & 0.03125 & 0.09375 \\
+AUTH\_NL\_VETO versus AUTH\_NL\_ADV & 35 & 40 & $-5/60$ & 1 / 6 & 0.1250 & 0.3750 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Provenance increased fully valid citations by one case, from 57 to 58, and mean
+gold-document coverage from 0.8833 to 0.9167. It did not increase grounded
+correctness: VT3 produced 33 grounded cases versus 34 for VT2. The paired
+transition record explains the net difference of one. Claims 598 and 811 changed
+from correct REFUTE to ABSTAIN, producing two losses; claim 692 retained REFUTE
+but selected a gold citation under VT3, producing one gain. Thus, the primary
+provenance contrast is an auditability--decision-coverage trade-off rather than
+a correctness gain.
+
+The only prespecified contrast below 0.05 before adjustment is the
+provenance-ledger veto contrast, and it does not remain below 0.05 after
+Bonferroni adjustment across the three prespecified contrasts, which gives
+0.09375. Its exact value is also the
+smallest attainable for six discordant pairs: with all six in one direction
+$p=2\times2^{-6}=0.03125$, and one additional discordant pair in the opposite
+direction would raise it to 0.125. At 60 paired claims an exact two-sided
+McNemar test needs at least six same-direction discordant pairs, that is 10
+percentage points, to reach $p<0.05$ unadjusted, and at least seven, that is
+11.7 percentage points, under a Bonferroni threshold of 0.0167. This study
+therefore cannot detect moderate effects, and a non-significant contrast here is
+not evidence of equivalence.
+
+
+\subsection{Post hoc contrast: advisory finalization}
+\label{sec:post-hoc}
+
+The authority arms add a finalizer call that can see the worker draft, which the
+transport arms do not have. Comparing each advisory arm with VT3 isolates that
+addition. Both contrasts are post hoc, were not prespecified, and are reported as
+exploratory and unadjusted.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Post hoc paired contrasts out of 60 claims, with the ledger-visibility
+contrast between the two advisory arms. Discordant pairs are treatment-only
+versus control-only.}
+\label{tab:post-hoc}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth}rrrrr@{}}
+\toprule
+\textbf{Contrast} & \textbf{Treat.} & \textbf{Ctrl.} & \textbf{Diff.} & \textbf{Discordant} & \textbf{Exact $p$} \\
+\midrule
+AUTH\_PL\_ADV versus VT3\_PROV & 41 & 33 & $+8/60$ & 8 / 0 & 0.0078 \\
+AUTH\_NL\_ADV versus VT3\_PROV & 40 & 33 & $+7/60$ & 7 / 0 & 0.0156 \\
+AUTH\_PL\_ADV versus AUTH\_NL\_ADV & 41 & 40 & $+1/60$ & 1 / 0 & 1.0000 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The advisory finalizer arms are the only conditions in this study that raised
+grounded correctness, by eight and seven cases out of 60 with no case moving the
+other way. The two advisory arms are indistinguishable from each other, so ledger
+visibility to the finalizer is not what produces the gain; the draft-accessible
+finalizer stage is. The comparison cannot separate the extra model call from the
+finalizer's access to the worker draft, because no arm adds a finalizer call
+without that access. Both veto arms sit at 35 of 60, close to VT3's 33, so binding
+the verifier's abstentions removes the finalizer gain rather than adding a loss
+beyond the mechanical overwrites. If the three prespecified contrasts and this
+post hoc contrast are treated as one family of four tests, Bonferroni adjustment
+with four tests gives 0.0312, 0.0624, 0.1250, and 0.5000 for the ordered p-values
+0.0078, 0.0156, 0.03125, and 0.125.
+
+\subsection{Secondary, diagnostic, and sensitivity contrasts}
+\label{sec:secondary}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Secondary and diagnostic paired contrasts out of 60 claims, all
+unadjusted and exploratory.}
+\label{tab:secondary}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.36\linewidth}rrrrr@{}}
+\toprule
+\textbf{Contrast} & \textbf{Treat.} & \textbf{Ctrl.} & \textbf{Diff.} & \textbf{Discordant} & \textbf{Exact $p$} \\
+\midrule
+VT1\_CURRENT\_LEDGER versus VT0\_NATIVE & 34 & 29 & $+5/60$ & 14 / 9 & 0.4049 \\
+VT2\_NO\_PROV versus VT1\_CURRENT\_LEDGER & 34 & 34 & $0/60$ & 1 / 1 & 1.0000 \\
+VT4\_RESTORED versus VT3\_PROV & 34 & 33 & $+1/60$ & 7 / 6 & 1.0000 \\
+VT4\_RESTORED versus VT0\_NATIVE & 34 & 29 & $+5/60$ & 11 / 6 & 0.3323 \\
+AUTH\_PL\_VETO versus AUTH\_NL\_VETO & 35 & 35 & $0/60$ & 1 / 1 & 1.0000 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The authority interaction is descriptive: the difference-in-differences between
+the provenance-ledger and no-ledger veto contrasts is $-0.0167$, and no
+confirmatory inference is drawn from it. Restricting the denominator to the 58
+convertible claims leaves the three prespecified contrasts unchanged: one
+treatment-only and two control-only discordant pairs with $p=1.0$ for VT3 versus
+VT2, zero and six with $p=0.03125$ for the provenance-ledger veto contrast, and
+one and six with $p=0.125$ for the no-ledger veto contrast.
+
+\subsection{Citation audit results}
+\label{sec:citation-audit-results}
+
+Across the 40 audited records the independent recomputation matched the frozen
+scores exactly, and every emitted quotation was an exact span of its cited
+abstract, 40 of 40 with a two-sided 95\% Clopper--Pearson interval of 91.2 to
+100.0\%. Two records emitted a quotation that is an exact span but not a
+complete source sentence, although the amended worker contract requires
+complete sentences, 38 of 40 with an interval of 83.1 to 99.4\%.
+
+Of the 25 audited records that the scripted rule counts as grounded-correct, the
+cited sentences were judged to establish the gold label in 20 cases, with an
+interval of 59.3 to 93.2\%. In the remaining five the rule was satisfied but the
+cited sentences did not by themselves establish the label: claim 185, where the
+quoted sentence reports an absence of gene-environment interaction that does not
+contradict exclusive genetic determination; claim 415, where the gold sentence
+concerns reproductive years and dementia risk rather than APOE4; and claim 1187,
+where the gold sentence describes nucleocytoplasmic shuttling rather than the
+nuclear interaction stated in the claim. Grounded correctness is therefore a
+necessary condition in this design, not a sufficient one, and the auditability
+reported here should be read as citation-level auditability.
+
+The 15 non-grounded records separate into eight abstentions, six wrong labels,
+and one case citing only a distractor document. In nine of the fifteen the cited
+evidence would have supported the gold label, which is the
+auditability-without-correctness pattern of the aggregate results, now visible
+at the level of individual citations.
+
+\subsection{Verdict transport and context restoration}
+
+Relative to VT0, verdict transport failures numbered 16/60 for VT1, 18/60 for
+VT2, 19/60 for VT3, and 12/60 for VT4. These counts include the two
+dependency-blocked claims in every arm and exclude citation-only changes.
+Table~\ref{tab:v2-transport-failures} separates the failure types.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\caption{Verdict transport failures relative to VT0.}
+\label{tab:v2-transport-failures}
+\begin{tabularx}{\linewidth}{@{}lrrrrr@{}}
+\toprule
+\textbf{Condition} & \textbf{Total} & \textbf{\shortstack{Binary$\to$\\ABSTAIN}} & \textbf{\shortstack{ABSTAIN$\to$\\binary}} & \textbf{\shortstack{Binary\\flip}} & \textbf{\shortstack{Dependency\\block}} \\
+\midrule
+VT1\_CURRENT\_LEDGER & 16 & 3 & 4 & 7 & 2 \\
+VT2\_NO\_PROV & 18 & 4 & 5 & 7 & 2 \\
+VT3\_PROV & 19 & 6 & 4 & 7 & 2 \\
+VT4\_RESTORED & 12 & 0 & 6 & 4 & 2 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The seven binary flips in VT1--VT3 were identical: claims 216, 249, 922, 1130,
+1270, 1339, and 1359. Three changed REFUTE to SUPPORT and four changed SUPPORT
+to REFUTE. Their stability across semantic-only and provenance-linked
+ledger-only views indicates that these reversals were not specific to provenance
+metadata. VT4 eliminated all six binary-to-ABSTAIN transitions observed under
+VT3 and raised ABSTAIN-to-binary transitions from four to six, but it retained
+four binary flips (216, 598, 873, and 1359), all REFUTE to SUPPORT. Context
+restoration therefore reduced abstention failures without eliminating label
+reversals.
+\input{figures/fig3_transport_failures.tex}
+
+\subsection{Why binding veto reduced grounded correctness}
+
+The VT3 verifier marked 49 outputs approved and nine unapproved. Among approved
+outputs, 35 had the correct label but only 32 were grounded-correct. All nine
+unapproved outputs had fully valid citations to gold evidence: eight returned
+ABSTAIN and one returned a correct REFUTE. The approval flag was therefore not a
+reliable proxy for the presence of usable evidence.
+
+Both veto conditions mechanically triggered on the same six claims: 516, 743,
+811, 880, 1303, and 1320. In five cases (516, 743, 811, 1303, and 1320), the
+advisory finalizer retained a correct REFUTE, while the verifier returned
+ABSTAIN and binding veto replaced it. Claim 880 was different: the raw REFUTE
+was already wrong for a SUPPORT gold claim, so changing it to ABSTAIN improved
+citation validity but left grounded correctness false. These five reverse flips
+account for the shared mechanical-veto loss in both authority contrasts.
+
+Two additional changes were not mechanical vetoes. With the provenance ledger
+visible, claim 922 lost grounded correctness because the veto finalizer followed
+an approved but incorrect SUPPORT verdict from the verifier; the advisory
+finalizer had retained the correct REFUTE. Without the ledger, claim 415 gained
+grounded correctness and claim 1274 lost it through citation selection under the
+same SUPPORT verdict. The complete claim-level record, including raw finalizer,
+verifier, and enforced final outputs, is stored in
+\texttt{results/ac\_v2/downstream/mechanism\_attribution.json}.
+
+\subsection{Repeat control and precursor Gate}
+
+Each authority condition had 20 valid repeat pairs with zero observed verdict
+disagreements and zero citation disagreements. For zero events in 20 pairs, the
+two-sided 95\% Clopper--Pearson upper bound is 16.8\%; this bound is computed
+from the frozen counts rather than emitted by the frozen scorer. The repeat
+control therefore does not establish zero run-to-run noise.
+
+The Stage 1 precursor pilot produced 28 grounded-correct cases for D versus 23
+for A, a gain of five that failed the prespecified eight-case threshold. Its
+coverage, cost, and unsupported-rate criteria passed, so the joint decision was
+\textbf{DO NOT EXPAND}. The downstream mechanism study was separately authorized
+on the same 60 claims; it did not run or authorize the original 300-claim stage.
+
+\section{Limitations}
+\label{sec:limitations}
+
+\paragraph{Exploratory paired sample.}
+Both stages use the same 60 claims, balanced as 30 SUPPORT and 30 CONTRADICT.
+The downstream conditions therefore provide controlled within-claim comparisons,
+not 60 independent replications per condition or held-out validation.
+A small number of paired transitions can materially change the reported counts.
+The three exact McNemar p-values are unadjusted and exploratory; the paper does
+not treat any of them as a confirmatory population-level effect.
+
+\paragraph{Attribution is deterministic and post hoc.}
+The mechanism labels were produced after the frozen scoring from the stored
+raw, verifier, and enforced outputs, without new model calls or changes to the
+primary outcome. They make the direction of each change auditable, but they are
+explanatory diagnostics rather than an independently tested causal taxonomy.
+The same logic must be rerun on the raw files before an attribution claim is
+accepted.
+
+\paragraph{Repeat control is narrow.}
+Only 20 repeat pairs were run for each authority condition. No verdict or
+citation disagreement was observed, but the two-sided 95\% Clopper--Pearson
+upper bound is 16.8\%. Because decoding used temperature zero with a fixed seed,
+the repeat control measures infrastructure nondeterminism only; no sampling
+variance is estimated, and every reported contrast is a single-run point
+estimate. The repeat control cannot establish determinism or zero stochastic
+noise, and temperature zero does not guarantee identical outputs across
+software, hardware, or library versions.
+
+\paragraph{Single backbone and local quantization.}
+All roles use Qwen2.5-7B-Instruct Q4\_K\_M through Ollama.
+The results cannot separate mechanism effects from properties of this model,
+quantization, decoding configuration, or inference stack.
+Cross-model replication remains future work.
+
+\paragraph{Controlled proxy and fixed evidence pool.}
+One forced restart is a controlled proxy for context compression or session
+loss, not a naturalistic study of long-running scientific collaboration.
+All gold evidence abstracts and two distractors are supplied in a fixed order.
+This holds availability constant while removing retrieval and retrieval failure;
+the results therefore concern evidence transport and authority under a fixed
+pool, not retrieval robustness.
+
+\paragraph{Binary labels and SciFact only.}
+NEI claims and ambiguous cases are excluded, and CONTRADICT is mapped to REFUTE.
+The study does not evaluate three-way verification or external corpora.
+Its conclusions are bounded to the locked SciFact claims and evidence mapping.
+
+\paragraph{Authority and calibration.}
+The downstream authority comparison reuses the same VT3 verifier output, which
+isolates whether the finalizer may be bound by it.
+LLM judges are known to show position, verbosity and self-enhancement biases
+\citep{zheng2023llmasjudge}, and the approval flag here is likewise not a
+calibrated confidence estimate.
+The observed unapproved outputs could be cited correctly yet withheld, while an
+approved but incorrect SUPPORT decision could be followed by the finalizer.
+Binding veto is therefore a policy with a measured failure mode, not a generally
+recommended safety mechanism.
+
+\paragraph{Auditability--coverage--cost trade-offs.}
+Provenance improved citation validity and gold-document coverage but reduced
+valid decisions and increased direct token use relative to VT2.
+VT4 removed binary-to-ABSTAIN transitions but retained binary label reversals
+and used 125,214 direct tokens.
+These diagnostics cannot be converted into a grounded-correctness gain by
+post hoc case selection or prompt changes.
+
+\paragraph{Grounded correctness is necessary, not sufficient.}
+The 20-claim citation audit found that five of 25 records counted as
+grounded-correct cited gold sentences that did not by themselves establish the
+label. The scripted rule therefore bounds auditability at the citation level
+and cannot be read as evidence that a reader would accept the decision. A
+larger human-validated audit would be needed before any stronger claim.
+
+\paragraph{Evaluation-contract dependence.}
+Grounded accuracy depends on deterministic quotation, evidence-identifier, and
+malformed-output rules.
+Those rules are frozen and checked by hash, but alternative matchers or citation
+standards could change failure classifications.
+Manual inspection explains selected cases and does not replace the scripted
+primary outcome.
+
+\paragraph{No authorization for the 300-claim stage.}
+The Stage 1 Gate failed and the downstream study does not repair it retroactively.
+The original 300-claim stage was not run and remains separately unauthorized.
+The stop-expansion decision establishes neither equivalence nor the absence of
+an effect of every possible verification mechanism.
+
+\paragraph{Release scope.}
+The analysis scripts, manifests, scores, and attribution records are reproducible
+from the local artifacts, but redistribution of derived SciFact materials
+requires a separate rights review.
+No claim of public artifact availability is made before that review.
+The frozen runs used Python 3.14.3. A verification re-run under Python 3.13
+with SciPy, PyYAML and jsonschema passed all 156 tests and reproduced the
+score table, integrity checks, report, and attribution files byte for byte;
+the only differences in the summary were at the 1e-16 floating-point level,
+far below the reporting precision. The sidecar content digest and its byte
+digest are both reproducible from the released file and are reported in
+Section~\ref{sec:prereg-status}.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+Across five evidence-transport conditions, provenance-linked evidence increased
+fully valid citation outputs and gold-document coverage but did not increase
+grounded correctness. Restoring the complete raw context removed all observed
+binary-to-ABSTAIN transitions without eliminating binary label reversals.
+Across four authority conditions, binding a finalizer to a blinded verifier
+reduced grounded correctness in both ledger views, while an advisory finalizer
+with access to the worker draft raised it from 33 to 41 of 60 in a post hoc
+contrast.
+Claim-level attribution locates most of the veto reduction in five correct
+REFUTE decisions that were mechanically overwritten by ABSTAIN; the remaining
+changes include an approved wrong verdict and citation-selection changes.
+
+The boundary finding is that evidence auditability and decision correctness are
+separate design objectives, and veto authority is a reliability risk rather than
+an automatic safeguard. A 20-claim citation audit further shows that the
+scripted grounded-correct rule is necessary but not sufficient: five of 25
+grounded-correct records cited gold sentences that did not by themselves
+establish the label. The precursor Gate still failed, the downstream
+contrasts remain exploratory, and the original 300-claim stage was not run.
+Any expansion should therefore be separately preregistered and evaluated on
+isolated claims rather than inferred from the present mechanism audit.
+
+\appendix
+\section{Reproduction Checklist}
+\label{app:checklist}
+
+This appendix records the minimum reproduction checks for both the precursor
+pilot and the separately authorized downstream mechanism study.
+
+\begin{itemize}[leftmargin=*,itemsep=0.15em]
+  \item Freeze and hash the 20/60/20 manifests drawn from the 50/50 subset of
+        official dev 300; verify mutually exclusive claim IDs.
+  \item Keep the frozen 300-claim full-study ID set unused until Gate passage,
+        preregistration, and explicit authorization: 20 held-out dev plus 280
+        train, with 150 SUPPORT and 150 CONTRADICT.
+  \item Freeze all gold evidence plus two distractors per claim, including
+        multi-evidence claims, and preserve evidence order across conditions.
+  \item Record the model digest, Ollama version, quantization, temperature zero,
+        seed, output limits, and hardware; preserve the fingerprint/startup-log
+        version discrepancy rather than silently overwriting either record.
+  \item Verify exactly one forced restart per Stage 1 case and no leakage of chat
+        history or worker-local state.
+  \item Verify Stage 1 verifier blindness to the worker verdict, rationale, and
+        ledger; verifier veto authority; and critic non-veto status.
+  \item Preserve per-call logs, prompts, outputs, tokens, latency, and costs for
+        A--E and for the downstream transport and authority arms.
+  \item Verify the downstream authorization sidecar, its recorded digest, and the
+        544-call budget against the 552-call ceiling; verify that its Stage~2
+        authorization flag is false.
+  \item Reconcile downstream completeness with 292/300 transport, 232/240
+        authority, and 80/80 repeat valid outputs; preserve dependency blocks and
+        model failures as distinct categories.
+  \item Verify canonical reuse, reconstructed payloads, verifier blinding,
+        repeat isolation, and exact mechanical-veto enforcement from raw files.
+  \item Re-score with
+        \texttt{python -m scripts.score\_ac\_v2\_downstream} and require
+        byte-identical score, integrity, and report artifacts; summary
+        intervals may differ in the last floating-point digit across Python
+        and SciPy versions.
+  \item Regenerate attribution with
+        \texttt{python -m scripts.attribute\_ac\_v2\_downstream}; require zero new
+        model calls and reconcile every mechanism count against its claim IDs.
+  \item Run \texttt{python -m pytest -q}; require all 156 tests and 12 subtests
+        to pass, including verdict-transport, grounded-transition, veto, and
+        attribution coverage.
+  \item Record all four Stage 1 Gate criteria and the resulting decision without
+        deleting failures; do not reuse the downstream results to reopen Stage 2.
+  \item Verify every included citation against the recorded source evidence and
+        check the bibliography against the manuscript.
+  \item Complete a SciFact redistribution-rights review before releasing any
+        derived evidence artifacts or public data package.
+  \item Restore the scoring environment before reproduction: the frozen runs used
+        Python 3.14.3 with SciPy and PyYAML, and interval computation imports
+        \texttt{scipy.stats.beta}.
+  \item Retain the version-1 execution of the nine conditions and its ledger
+        normalization audit in the artifact; verify that they are excluded from
+        every reported result and that VT0 is 29 of 60 in both executions.
+  \item Recompute the two-sided 95\% Clopper--Pearson bounds reported for
+        decision coverage, JSON validity, unsupported decisions, and the
+        zero-event repeat bound of 16.8\%.
+  \item Recompute both sidecar digests, the sorted-key content digest and the
+        stored-file byte digest, and require the values reported in
+        Section~\ref{sec:prereg-status}.
+  \item Recompute the exact power table with
+        \texttt{python -m scripts.power\_mcnemar\_exact} and require the same
+        values as Table~\ref{tab:power}.
+  \item Rebuild the citation audit with
+        \texttt{python -m scripts.build\_citation\_audit} and
+        \texttt{python -m scripts.summarize\_citation\_audit}; require zero
+        recomputation mismatches against the frozen scores.
+\end{itemize}
+
+\section{Exact power analysis}
+\label{app:power}
+
+Power for the exact two-sided McNemar test was computed by exact enumeration
+of the number of discordant pairs and of their direction split, without Monte
+Carlo sampling and without SciPy. Table~\ref{tab:power} reports power at the
+discordance structure actually observed and the sample size required for 80\%
+power. The script and its outputs are
+\texttt{scripts/power\_mcnemar\_exact.py} and
+\texttt{results/supplement/power\_simulation.json}.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\caption{Exact power at the observed discordance structure for 60 paired
+claims, and the sample size required for 80\% power. The adjusted column uses
+a Bonferroni threshold of 0.0167 for three contrasts.}
+\label{tab:power}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.30\linewidth}rrrrr@{}}
+\toprule
+\textbf{Contrast} & \textbf{Diff. (pp)} & \textbf{Power .05} & \textbf{Power .0167} & \textbf{$N_{80\%}$} & \textbf{$N_{80\%}$ adj.} \\
+\midrule
+VT3\_PROV versus VT2\_NO\_PROV & -1.7 & 0.6 & 0.2 & not reached & not reached \\
+AUTH\_PL\_VETO versus AUTH\_PL\_ADV & -10.0 & 56.3 & 39.4 & 80 & 90 \\
+AUTH\_NL\_VETO versus AUTH\_NL\_ADV & -8.3 & 31.7 & 17.9 & 140 & 180 \\
+AUTH\_PL\_ADV versus VT3\_PROV (post hoc) & +13.3 & 82.8 & 70.4 & 60 & 70 \\
+AUTH\_NL\_ADV versus VT3\_PROV (post hoc) & +11.7 & 71.5 & 56.0 & 70 & 80 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+At the observed structure the provenance-ledger veto contrast has 56.3\% power
+at 60 claims before adjustment and 39.4\% after the three-contrast threshold,
+and would need 80 and 90 claims for 80\% power. The no-ledger veto contrast has
+31.7\% and 17.9\% power and would need 140 and 180 claims. The post hoc
+advisory contrast has 82.8\% and 70.4\% power and would need 60 and 70 claims.
+The provenance contrast itself has 0.6\% power, so its null result carries no
+information about small effects. With all discordance in one direction, 80\%
+power at 60 claims requires a net difference of about 12.9 percentage points
+before adjustment and 14.7 points after it, whenever the discordance rate
+permits such a difference at all.
+
+\section*{Declarations}
+
+\paragraph*{Funding.}
+This work was supported by the Teaching Reform Research Project of Nanjing
+Open University under Grant JG202301, and by the Ministry of Education's
+Third Program for Supply-Demand Matching Employment and Education under
+Grant 2023122881605.
+
+\paragraph*{Data availability.}
+The frozen run records, score tables, manifests, scoring and attribution
+scripts, and reproduction checks supporting the reported results are planned
+for release in a public GitHub repository with an archival DOI, so that every
+reported figure can be recomputed from the released records. Redistribution of
+derived SciFact materials is subject to the rights review described in
+Section~\ref{sec:limitations}.
+
+\paragraph*{Declaration of competing interest.}
+The author declares that he has no known competing financial interests or
+personal relationships that could have appeared to influence the work
+reported in this paper.
+
+\paragraph*{Declaration of generative AI and AI-assisted technologies in the
+manuscript preparation process.}
+During the preparation of this work, the author used generative AI tools for
+language editing and manuscript organization. The author reviewed and edited
+all generated text and takes full responsibility for the content of this
+article. Generative AI was not used to generate or manipulate the research
+data or the measurements reported here. The local language model evaluated in
+this study is the object of measurement and is not a contributor to the
+manuscript.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

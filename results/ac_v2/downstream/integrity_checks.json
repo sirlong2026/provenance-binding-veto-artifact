@@ -1,0 +1,49 @@
+{
+  "complete": true,
+  "expected_counts": {
+    "canonical": 60,
+    "transport": 300,
+    "authority": 240,
+    "noise": 80
+  },
+  "actual_valid_outputs": {
+    "canonical": 58,
+    "transport": 292,
+    "authority": 232,
+    "noise": 80
+  },
+  "retryable_remaining": {
+    "canonical": 0,
+    "transport": 0,
+    "authority": 0,
+    "noise": 0
+  },
+  "new_downstream_model_calls": 544,
+  "noise_claim_ids": [
+    48,
+    143,
+    183,
+    185,
+    239,
+    385,
+    589,
+    598,
+    692,
+    721,
+    759,
+    793,
+    873,
+    993,
+    1012,
+    1180,
+    1187,
+    1274,
+    1337,
+    1352
+  ],
+  "canonical_reuse_verified": true,
+  "dependent_input_hashes_verified": true,
+  "repeat_isolation_verified": true,
+  "veto_enforcement_verified": true,
+  "blind_prompt_contract_verified": true
+}

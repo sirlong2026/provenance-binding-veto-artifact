@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "name": "verification_transport_and_authority",
+  "stage1": {
+    "split": "pilot",
+    "expected_claims": 60,
+    "noise_claim_count": 20,
+    "noise_seed": 20261128,
+    "authorized": true
+  },
+  "stage2": {
+    "split": "full",
+    "expected_claims": 300,
+    "authorized": false
+  },
+  "evidence_version": "scifact-official-release-2021",
+  "transport_conditions": [
+    {"name": "VT0_NATIVE", "view": "native"},
+    {"name": "VT1_CURRENT_LEDGER", "view": "current_ledger"},
+    {"name": "VT2_NO_PROV", "view": "no_prov"},
+    {"name": "VT3_PROV", "view": "prov"},
+    {"name": "VT4_RESTORED", "view": "restored"}
+  ],
+  "authority_conditions": [
+    {"name": "AUTH_NL_ADV", "ledger": false, "authority": "advisory"},
+    {"name": "AUTH_NL_VETO", "ledger": false, "authority": "veto"},
+    {"name": "AUTH_PL_ADV", "ledger": true, "authority": "advisory"},
+    {"name": "AUTH_PL_VETO", "ledger": true, "authority": "veto"}
+  ],
+  "authority_verifier_condition": "VT3_PROV",
+  "primary_transport_contrast": ["VT3_PROV", "VT2_NO_PROV"],
+  "primary_authority_contrasts": [
+    ["AUTH_PL_VETO", "AUTH_PL_ADV"],
+    ["AUTH_NL_VETO", "AUTH_NL_ADV"]
+  ],
+  "retry_policy": "transport_failures_only",
+  "output_dir": "results/ac_v1"
+}

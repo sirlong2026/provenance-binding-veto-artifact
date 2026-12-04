@@ -1,0 +1,29 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.86\linewidth,
+  height=5.6cm,
+  ybar stacked,
+  bar width=18pt,
+  ymin=0, ymax=22,
+  ylabel={Claims out of 60},
+  symbolic x coords={VT1,VT2,VT3,VT4},
+  xtick=data,
+  ymajorgrids=true,
+  grid style={dotted},
+  legend style={font=\scriptsize, at={(0.98,0.98)}, anchor=north east},
+  tick label style={font=\scriptsize},
+]
+\addplot[fill=black!15, draw=black] coordinates {(VT1,3) (VT2,4) (VT3,6) (VT4,0)};
+\addplot[fill=black!35, draw=black] coordinates {(VT1,4) (VT2,5) (VT3,4) (VT4,6)};
+\addplot[fill=black!55, draw=black] coordinates {(VT1,7) (VT2,7) (VT3,7) (VT4,4)};
+\addplot[fill=black!80, draw=black] coordinates {(VT1,2) (VT2,2) (VT3,2) (VT4,2)};
+\legend{binary to ABSTAIN, ABSTAIN to binary, binary flip, dependency block}
+\end{axis}
+\end{tikzpicture}
+\caption{Composition of verdict-transport failures relative to VT0. Totals are 16,
+18, 19, and 12 claims for VT1 to VT4. Dependency blocks are the two claims whose
+canonical worker output could not be converted.}
+\label{fig:transport-failures}
+\end{figure}

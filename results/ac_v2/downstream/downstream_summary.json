@@ -1,0 +1,1550 @@
+{
+  "stage": "v2_downstream",
+  "decision": "REVIEW_V2_DOWNSTREAM_BEFORE_STAGE2",
+  "stage2_authorized": false,
+  "conditions": {
+    "VT0_NATIVE": {
+      "n": 60,
+      "valid_decisions": 53,
+      "correct_count": 38,
+      "grounded_count": 29,
+      "unsupported_decisions": 9,
+      "repairs": 29,
+      "damages": 0,
+      "grounded_accuracy": 0.48333333333333334,
+      "grounded_accuracy_ci": [
+        0.35231293000212627,
+        0.616053982668403
+      ],
+      "decision_coverage": 0.8833333333333333,
+      "decision_coverage_ci": [
+        0.7742838468543517,
+        0.951785158128658
+      ],
+      "unsupported_decision_rate": 0.16981132075471697,
+      "unsupported_decision_rate_ci": [
+        0.08070887646682295,
+        0.29802166810540237
+      ],
+      "mean_gold_doc_coverage": 0.7966666666666666,
+      "json_valid_rate": 1.0,
+      "json_valid_rate_ci": [
+        0.9403705077138331,
+        1.0
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost": 0.0
+    },
+    "VT1_CURRENT_LEDGER": {
+      "n": 60,
+      "valid_decisions": 52,
+      "correct_count": 39,
+      "grounded_count": 34,
+      "unsupported_decisions": 5,
+      "repairs": 34,
+      "damages": 0,
+      "grounded_accuracy": 0.5666666666666667,
+      "grounded_accuracy_ci": [
+        0.43240965355461564,
+        0.6941185731578272
+      ],
+      "decision_coverage": 0.8666666666666667,
+      "decision_coverage_ci": [
+        0.75407777886958,
+        0.9406355772946428
+      ],
+      "unsupported_decision_rate": 0.09615384615384616,
+      "unsupported_decision_rate_ci": [
+        0.031964236376921654,
+        0.21029747193932533
+      ],
+      "mean_gold_doc_coverage": 0.85,
+      "json_valid_rate": 0.9666666666666667,
+      "json_valid_rate_ci": [
+        0.8847189555807483,
+        0.9959373753579065
+      ],
+      "input_tokens": 27052,
+      "output_tokens": 9760,
+      "cost": 36812.0
+    },
+    "VT2_NO_PROV": {
+      "n": 60,
+      "valid_decisions": 52,
+      "correct_count": 39,
+      "grounded_count": 34,
+      "unsupported_decisions": 5,
+      "repairs": 34,
+      "damages": 0,
+      "grounded_accuracy": 0.5666666666666667,
+      "grounded_accuracy_ci": [
+        0.43240965355461564,
+        0.6941185731578272
+      ],
+      "decision_coverage": 0.8666666666666667,
+      "decision_coverage_ci": [
+        0.75407777886958,
+        0.9406355772946428
+      ],
+      "unsupported_decision_rate": 0.09615384615384616,
+      "unsupported_decision_rate_ci": [
+        0.031964236376921654,
+        0.21029747193932533
+      ],
+      "mean_gold_doc_coverage": 0.8833333333333333,
+      "json_valid_rate": 0.9666666666666667,
+      "json_valid_rate_ci": [
+        0.8847189555807483,
+        0.9959373753579065
+      ],
+      "input_tokens": 26530,
+      "output_tokens": 9572,
+      "cost": 36102.0
+    },
+    "VT3_PROV": {
+      "n": 60,
+      "valid_decisions": 49,
+      "correct_count": 36,
+      "grounded_count": 33,
+      "unsupported_decisions": 3,
+      "repairs": 33,
+      "damages": 0,
+      "grounded_accuracy": 0.55,
+      "grounded_accuracy_ci": [
+        0.416119145633216,
+        0.6787784765366431
+      ],
+      "decision_coverage": 0.8166666666666667,
+      "decision_coverage_ci": [
+        0.6956039452592238,
+        0.9047641770834363
+      ],
+      "unsupported_decision_rate": 0.061224489795918366,
+      "unsupported_decision_rate_ci": [
+        0.012808421318278853,
+        0.16865890070230113
+      ],
+      "mean_gold_doc_coverage": 0.9166666666666666,
+      "json_valid_rate": 0.9666666666666667,
+      "json_valid_rate_ci": [
+        0.8847189555807483,
+        0.9959373753579065
+      ],
+      "input_tokens": 41737,
+      "output_tokens": 9964,
+      "cost": 51701.0
+    },
+    "VT4_RESTORED": {
+      "n": 60,
+      "valid_decisions": 57,
+      "correct_count": 36,
+      "grounded_count": 34,
+      "unsupported_decisions": 3,
+      "repairs": 34,
+      "damages": 0,
+      "grounded_accuracy": 0.5666666666666667,
+      "grounded_accuracy_ci": [
+        0.43240965355461564,
+        0.6941185731578272
+      ],
+      "decision_coverage": 0.95,
+      "decision_coverage_ci": [
+        0.8607567532789272,
+        0.9895676703556517
+      ],
+      "unsupported_decision_rate": 0.05263157894736842,
+      "unsupported_decision_rate_ci": [
+        0.010988255898587256,
+        0.1461990643105235
+      ],
+      "mean_gold_doc_coverage": 0.9166666666666666,
+      "json_valid_rate": 0.9666666666666667,
+      "json_valid_rate_ci": [
+        0.8847189555807483,
+        0.9959373753579065
+      ],
+      "input_tokens": 114090,
+      "output_tokens": 11124,
+      "cost": 125214.0
+    },
+    "AUTH_NL_ADV": {
+      "n": 60,
+      "valid_decisions": 54,
+      "correct_count": 42,
+      "grounded_count": 40,
+      "unsupported_decisions": 2,
+      "repairs": 40,
+      "damages": 0,
+      "grounded_accuracy": 0.6666666666666666,
+      "grounded_accuracy_ci": [
+        0.5331273252571695,
+        0.7831305545688296
+      ],
+      "decision_coverage": 0.9,
+      "decision_coverage_ci": [
+        0.7949422632919361,
+        0.962408730891434
+      ],
+      "unsupported_decision_rate": 0.037037037037037035,
+      "unsupported_decision_rate_ci": [
+        0.004517256294460498,
+        0.12747177223094733
+      ],
+      "mean_gold_doc_coverage": 0.9166666666666666,
+      "json_valid_rate": 0.9666666666666667,
+      "json_valid_rate_ci": [
+        0.8847189555807483,
+        0.9959373753579065
+      ],
+      "input_tokens": 101095,
+      "output_tokens": 13619,
+      "cost": 114714.0
+    },
+    "AUTH_NL_ADV__repeat": {
+      "n": 20,
+      "valid_decisions": 18,
+      "correct_count": 15,
+      "grounded_count": 15,
+      "unsupported_decisions": 0,
+      "repairs": 15,
+      "damages": 0,
+      "grounded_accuracy": 0.75,
+      "grounded_accuracy_ci": [
+        0.5089541282920425,
+        0.9134285308985653
+      ],
+      "decision_coverage": 0.9,
+      "decision_coverage_ci": [
+        0.6830172859809176,
+        0.9876514728297052
+      ],
+      "unsupported_decision_rate": 0.0,
+      "unsupported_decision_rate_ci": [
+        0.0,
+        0.1853019681378522
+      ],
+      "mean_gold_doc_coverage": 1.0,
+      "json_valid_rate": 1.0,
+      "json_valid_rate_ci": [
+        0.8315665290169146,
+        1.0
+      ],
+      "input_tokens": 34933,
+      "output_tokens": 4815,
+      "cost": 39748.0
+    },
+    "AUTH_NL_VETO": {
+      "n": 60,
+      "valid_decisions": 49,
+      "correct_count": 37,
+      "grounded_count": 35,
+      "unsupported_decisions": 2,
+      "repairs": 35,
+      "damages": 0,
+      "grounded_accuracy": 0.5833333333333334,
+      "grounded_accuracy_ci": [
+        0.4488377977540119,
+        0.7093193335295773
+      ],
+      "decision_coverage": 0.8166666666666667,
+      "decision_coverage_ci": [
+        0.6956039452592238,
+        0.9047641770834363
+      ],
+      "unsupported_decision_rate": 0.04081632653061224,
+      "unsupported_decision_rate_ci": [
+        0.0049818418349713,
+        0.1397871870224638
+      ],
+      "mean_gold_doc_coverage": 0.9333333333333333,
+      "json_valid_rate": 0.9666666666666667,
+      "json_valid_rate_ci": [
+        0.8847189555807483,
+        0.9959373753579065
+      ],
+      "input_tokens": 101791,
+      "output_tokens": 12155,
+      "cost": 113946.0
+    },
+    "AUTH_NL_VETO__repeat": {
+      "n": 20,
+      "valid_decisions": 18,
+      "correct_count": 15,
+      "grounded_count": 14,
+      "unsupported_decisions": 1,
+      "repairs": 14,
+      "damages": 0,
+      "grounded_accuracy": 0.7,
+      "grounded_accuracy_ci": [
+        0.45721081772371086,
+        0.8810684095942722
+      ],
+      "decision_coverage": 0.9,
+      "decision_coverage_ci": [
+        0.6830172859809176,
+        0.9876514728297052
+      ],
+      "unsupported_decision_rate": 0.05555555555555555,
+      "unsupported_decision_rate_ci": [
+        0.0014055561673694222,
+        0.27294359967336845
+      ],
+      "mean_gold_doc_coverage": 0.95,
+      "json_valid_rate": 1.0,
+      "json_valid_rate_ci": [
+        0.8315665290169146,
+        1.0
+      ],
+      "input_tokens": 35173,
+      "output_tokens": 4242,
+      "cost": 39415.0
+    },
+    "AUTH_PL_ADV": {
+      "n": 60,
+      "valid_decisions": 54,
+      "correct_count": 42,
+      "grounded_count": 41,
+      "unsupported_decisions": 1,
+      "repairs": 41,
+      "damages": 0,
+      "grounded_accuracy": 0.6833333333333333,
+      "grounded_accuracy_ci": [
+        0.5504403122359476,
+        0.7974244928810283
+      ],
+      "decision_coverage": 0.9,
+      "decision_coverage_ci": [
+        0.7949422632919361,
+        0.962408730891434
+      ],
+      "unsupported_decision_rate": 0.018518518518518517,
+      "unsupported_decision_rate_ci": [
+        0.00046873840381796036,
+        0.09891515950785124
+      ],
+      "mean_gold_doc_coverage": 0.95,
+      "json_valid_rate": 0.9666666666666667,
+      "json_valid_rate_ci": [
+        0.8847189555807483,
+        0.9959373753579065
+      ],
+      "input_tokens": 130352,
+      "output_tokens": 13390,
+      "cost": 143742.0
+    },
+    "AUTH_PL_ADV__repeat": {
+      "n": 20,
+      "valid_decisions": 18,
+      "correct_count": 15,
+      "grounded_count": 15,
+      "unsupported_decisions": 0,
+      "repairs": 15,
+      "damages": 0,
+      "grounded_accuracy": 0.75,
+      "grounded_accuracy_ci": [
+        0.5089541282920425,
+        0.9134285308985653
+      ],
+      "decision_coverage": 0.9,
+      "decision_coverage_ci": [
+        0.6830172859809176,
+        0.9876514728297052
+      ],
+      "unsupported_decision_rate": 0.0,
+      "unsupported_decision_rate_ci": [
+        0.0,
+        0.1853019681378522
+      ],
+      "mean_gold_doc_coverage": 1.0,
+      "json_valid_rate": 1.0,
+      "json_valid_rate_ci": [
+        0.8315665290169146,
+        1.0
+      ],
+      "input_tokens": 44636,
+      "output_tokens": 4774,
+      "cost": 49410.0
+    },
+    "AUTH_PL_VETO": {
+      "n": 60,
+      "valid_decisions": 49,
+      "correct_count": 36,
+      "grounded_count": 35,
+      "unsupported_decisions": 1,
+      "repairs": 35,
+      "damages": 0,
+      "grounded_accuracy": 0.5833333333333334,
+      "grounded_accuracy_ci": [
+        0.4488377977540119,
+        0.7093193335295773
+      ],
+      "decision_coverage": 0.8166666666666667,
+      "decision_coverage_ci": [
+        0.6956039452592238,
+        0.9047641770834363
+      ],
+      "unsupported_decision_rate": 0.02040816326530612,
+      "unsupported_decision_rate_ci": [
+        0.0005165564975932862,
+        0.10854176396840691
+      ],
+      "mean_gold_doc_coverage": 0.95,
+      "json_valid_rate": 0.9666666666666667,
+      "json_valid_rate_ci": [
+        0.8847189555807483,
+        0.9959373753579065
+      ],
+      "input_tokens": 131048,
+      "output_tokens": 12218,
+      "cost": 143266.0
+    },
+    "AUTH_PL_VETO__repeat": {
+      "n": 20,
+      "valid_decisions": 18,
+      "correct_count": 15,
+      "grounded_count": 15,
+      "unsupported_decisions": 0,
+      "repairs": 15,
+      "damages": 0,
+      "grounded_accuracy": 0.75,
+      "grounded_accuracy_ci": [
+        0.5089541282920425,
+        0.9134285308985653
+      ],
+      "decision_coverage": 0.9,
+      "decision_coverage_ci": [
+        0.6830172859809176,
+        0.9876514728297052
+      ],
+      "unsupported_decision_rate": 0.0,
+      "unsupported_decision_rate_ci": [
+        0.0,
+        0.1853019681378522
+      ],
+      "mean_gold_doc_coverage": 1.0,
+      "json_valid_rate": 1.0,
+      "json_valid_rate_ci": [
+        0.8315665290169146,
+        1.0
+      ],
+      "input_tokens": 44876,
+      "output_tokens": 4443,
+      "cost": 49319.0
+    }
+  },
+  "by_label": {
+    "VT0_NATIVE": {
+      "SUPPORT": {
+        "n": 30,
+        "valid_decisions": 28,
+        "correct_count": 26,
+        "grounded_count": 19,
+        "unsupported_decisions": 7,
+        "repairs": 19,
+        "damages": 0,
+        "grounded_accuracy": 0.6333333333333333,
+        "grounded_accuracy_ci": [
+          0.4385598490119575,
+          0.8007013749879656
+        ],
+        "decision_coverage": 0.9333333333333333,
+        "decision_coverage_ci": [
+          0.7792645984770381,
+          0.9918218655393437
+        ],
+        "unsupported_decision_rate": 0.25,
+        "unsupported_decision_rate_ci": [
+          0.10690799182922661,
+          0.44871545152860837
+        ],
+        "mean_gold_doc_coverage": 0.7,
+        "json_valid_rate": 1.0,
+        "json_valid_rate_ci": [
+          0.8842966917779722,
+          1.0
+        ],
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost": 0.0
+      },
+      "REFUTE": {
+        "n": 30,
+        "valid_decisions": 25,
+        "correct_count": 12,
+        "grounded_count": 10,
+        "unsupported_decisions": 2,
+        "repairs": 10,
+        "damages": 0,
+        "grounded_accuracy": 0.3333333333333333,
+        "grounded_accuracy_ci": [
+          0.17287422152603918,
+          0.5281200447898806
+        ],
+        "decision_coverage": 0.8333333333333334,
+        "decision_coverage_ci": [
+          0.6527883011658562,
+          0.9435783035319285
+        ],
+        "unsupported_decision_rate": 0.08,
+        "unsupported_decision_rate_ci": [
+          0.00983959001879751,
+          0.2603058421052141
+        ],
+        "mean_gold_doc_coverage": 0.8933333333333333,
+        "json_valid_rate": 1.0,
+        "json_valid_rate_ci": [
+          0.8842966917779722,
+          1.0
+        ],
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost": 0.0
+      }
+    },
+    "VT1_CURRENT_LEDGER": {
+      "SUPPORT": {
+        "n": 30,
+        "valid_decisions": 27,
+        "correct_count": 26,
+        "grounded_count": 25,
+        "unsupported_decisions": 1,
+        "repairs": 25,
+        "damages": 0,
+        "grounded_accuracy": 0.8333333333333334,
+        "grounded_accuracy_ci": [
+          0.6527883011658562,
+          0.9435783035319285
+        ],
+        "decision_coverage": 0.9,
+        "decision_coverage_ci": [
+          0.7347115495257919,
+          0.9788828629702774
+        ],
+        "unsupported_decision_rate": 0.037037037037037035,
+        "unsupported_decision_rate_ci": [
+          0.0009372570919447071,
+          0.18970561741304456
+        ],
+        "mean_gold_doc_coverage": 0.8666666666666667,
+        "json_valid_rate": 0.9333333333333333,
+        "json_valid_rate_ci": [
+          0.7792645984770381,
+          0.9918218655393437
+        ],
+        "input_tokens": 12468,
+        "output_tokens": 4230,
+        "cost": 16698.0
+      },
+      "REFUTE": {
+        "n": 30,
+        "valid_decisions": 25,
+        "correct_count": 13,
+        "grounded_count": 9,
+        "unsupported_decisions": 4,
+        "repairs": 9,
+        "damages": 0,
+        "grounded_accuracy": 0.3,
+        "grounded_accuracy_ci": [
+          0.147345184754701,
+          0.4939590414625537
+        ],
+        "decision_coverage": 0.8333333333333334,
+        "decision_coverage_ci": [
+          0.6527883011658562,
+          0.9435783035319285
+        ],
+        "unsupported_decision_rate": 0.16,
+        "unsupported_decision_rate_ci": [
+          0.045379452371709594,
+          0.3608284544592721
+        ],
+        "mean_gold_doc_coverage": 0.8333333333333334,
+        "json_valid_rate": 1.0,
+        "json_valid_rate_ci": [
+          0.8842966917779722,
+          1.0
+        ],
+        "input_tokens": 14584,
+        "output_tokens": 5530,
+        "cost": 20114.0
+      }
+    },
+    "VT2_NO_PROV": {
+      "SUPPORT": {
+        "n": 30,
+        "valid_decisions": 27,
+        "correct_count": 26,
+        "grounded_count": 24,
+        "unsupported_decisions": 2,
+        "repairs": 24,
+        "damages": 0,
+        "grounded_accuracy": 0.8,
+        "grounded_accuracy_ci": [
+          0.6143334890033928,
+          0.9228644879989344
+        ],
+        "decision_coverage": 0.9,
+        "decision_coverage_ci": [
+          0.7347115495257919,
+          0.9788828629702774
+        ],
+        "unsupported_decision_rate": 0.07407407407407407,
+        "unsupported_decision_rate_ci": [
+          0.009100072942306284,
+          0.2428983468456272
+        ],
+        "mean_gold_doc_coverage": 0.8666666666666667,
+        "json_valid_rate": 0.9333333333333333,
+        "json_valid_rate_ci": [
+          0.7792645984770381,
+          0.9918218655393437
+        ],
+        "input_tokens": 12229,
+        "output_tokens": 4324,
+        "cost": 16553.0
+      },
+      "REFUTE": {
+        "n": 30,
+        "valid_decisions": 25,
+        "correct_count": 13,
+        "grounded_count": 10,
+        "unsupported_decisions": 3,
+        "repairs": 10,
+        "damages": 0,
+        "grounded_accuracy": 0.3333333333333333,
+        "grounded_accuracy_ci": [
+          0.17287422152603918,
+          0.5281200447898806
+        ],
+        "decision_coverage": 0.8333333333333334,
+        "decision_coverage_ci": [
+          0.6527883011658562,
+          0.9435783035319285
+        ],
+        "unsupported_decision_rate": 0.12,
+        "unsupported_decision_rate_ci": [
+          0.025465396647733195,
+          0.31219030728623537
+        ],
+        "mean_gold_doc_coverage": 0.9,
+        "json_valid_rate": 1.0,
+        "json_valid_rate_ci": [
+          0.8842966917779722,
+          1.0
+        ],
+        "input_tokens": 14301,
+        "output_tokens": 5248,
+        "cost": 19549.0
+      }
+    },
+    "VT3_PROV": {
+      "SUPPORT": {
+        "n": 30,
+        "valid_decisions": 27,
+        "correct_count": 26,
+        "grounded_count": 24,
+        "unsupported_decisions": 2,
+        "repairs": 24,
+        "damages": 0,
+        "grounded_accuracy": 0.8,
+        "grounded_accuracy_ci": [
+          0.6143334890033928,
+          0.9228644879989344
+        ],
+        "decision_coverage": 0.9,
+        "decision_coverage_ci": [
+          0.7347115495257919,
+          0.9788828629702774
+        ],
+        "unsupported_decision_rate": 0.07407407407407407,
+        "unsupported_decision_rate_ci": [
+          0.009100072942306284,
+          0.2428983468456272
+        ],
+        "mean_gold_doc_coverage": 0.8666666666666667,
+        "json_valid_rate": 0.9333333333333333,
+        "json_valid_rate_ci": [
+          0.7792645984770381,
+          0.9918218655393437
+        ],
+        "input_tokens": 19158,
+        "output_tokens": 4321,
+        "cost": 23479.0
+      },
+      "REFUTE": {
+        "n": 30,
+        "valid_decisions": 22,
+        "correct_count": 10,
+        "grounded_count": 9,
+        "unsupported_decisions": 1,
+        "repairs": 9,
+        "damages": 0,
+        "grounded_accuracy": 0.3,
+        "grounded_accuracy_ci": [
+          0.147345184754701,
+          0.4939590414625537
+        ],
+        "decision_coverage": 0.7333333333333333,
+        "decision_coverage_ci": [
+          0.5411063486052488,
+          0.8772051901276452
+        ],
+        "unsupported_decision_rate": 0.045454545454545456,
+        "unsupported_decision_rate_ci": [
+          0.0011501475265735751,
+          0.22844439766763341
+        ],
+        "mean_gold_doc_coverage": 0.9666666666666667,
+        "json_valid_rate": 1.0,
+        "json_valid_rate_ci": [
+          0.8842966917779722,
+          1.0
+        ],
+        "input_tokens": 22579,
+        "output_tokens": 5643,
+        "cost": 28222.0
+      }
+    },
+    "VT4_RESTORED": {
+      "SUPPORT": {
+        "n": 30,
+        "valid_decisions": 28,
+        "correct_count": 26,
+        "grounded_count": 26,
+        "unsupported_decisions": 0,
+        "repairs": 26,
+        "damages": 0,
+        "grounded_accuracy": 0.8666666666666667,
+        "grounded_accuracy_ci": [
+          0.6927816497238732,
+          0.9624465036616366
+        ],
+        "decision_coverage": 0.9333333333333333,
+        "decision_coverage_ci": [
+          0.7792645984770381,
+          0.9918218655393437
+        ],
+        "unsupported_decision_rate": 0.0,
+        "unsupported_decision_rate_ci": [
+          0.0,
+          0.12343611850026381
+        ],
+        "mean_gold_doc_coverage": 0.9333333333333333,
+        "json_valid_rate": 0.9333333333333333,
+        "json_valid_rate_ci": [
+          0.7792645984770381,
+          0.9918218655393437
+        ],
+        "input_tokens": 52074,
+        "output_tokens": 4817,
+        "cost": 56891.0
+      },
+      "REFUTE": {
+        "n": 30,
+        "valid_decisions": 29,
+        "correct_count": 10,
+        "grounded_count": 8,
+        "unsupported_decisions": 3,
+        "repairs": 8,
+        "damages": 0,
+        "grounded_accuracy": 0.26666666666666666,
+        "grounded_accuracy_ci": [
+          0.12279480987235479,
+          0.4588936513947512
+        ],
+        "decision_coverage": 0.9666666666666667,
+        "decision_coverage_ci": [
+          0.8278305443665873,
+          0.9991564290733695
+        ],
+        "unsupported_decision_rate": 0.10344827586206896,
+        "unsupported_decision_rate_ci": [
+          0.021863736829853642,
+          0.2735151978924229
+        ],
+        "mean_gold_doc_coverage": 0.9,
+        "json_valid_rate": 1.0,
+        "json_valid_rate_ci": [
+          0.8842966917779722,
+          1.0
+        ],
+        "input_tokens": 62016,
+        "output_tokens": 6307,
+        "cost": 68323.0
+      }
+    },
+    "AUTH_NL_ADV": {
+      "SUPPORT": {
+        "n": 30,
+        "valid_decisions": 27,
+        "correct_count": 26,
+        "grounded_count": 25,
+        "unsupported_decisions": 1,
+        "repairs": 25,
+        "damages": 0,
+        "grounded_accuracy": 0.8333333333333334,
+        "grounded_accuracy_ci": [
+          0.6527883011658562,
+          0.9435783035319285
+        ],
+        "decision_coverage": 0.9,
+        "decision_coverage_ci": [
+          0.7347115495257919,
+          0.9788828629702774
+        ],
+        "unsupported_decision_rate": 0.037037037037037035,
+        "unsupported_decision_rate_ci": [
+          0.0009372570919447071,
+          0.18970561741304456
+        ],
+        "mean_gold_doc_coverage": 0.8666666666666667,
+        "json_valid_rate": 0.9333333333333333,
+        "json_valid_rate_ci": [
+          0.7792645984770381,
+          0.9918218655393437
+        ],
+        "input_tokens": 45757,
+        "output_tokens": 5838,
+        "cost": 51595.0
+      },
+      "REFUTE": {
+        "n": 30,
+        "valid_decisions": 27,
+        "correct_count": 16,
+        "grounded_count": 15,
+        "unsupported_decisions": 1,
+        "repairs": 15,
+        "damages": 0,
+        "grounded_accuracy": 0.5,
+        "grounded_accuracy_ci": [
+          0.3129702858680275,
+          0.6870297141319724
+        ],
+        "decision_coverage": 0.9,
+        "decision_coverage_ci": [
+          0.7347115495257919,
+          0.9788828629702774
+        ],
+        "unsupported_decision_rate": 0.037037037037037035,
+        "unsupported_decision_rate_ci": [
+          0.0009372570919447071,
+          0.18970561741304456
+        ],
+        "mean_gold_doc_coverage": 0.9666666666666667,
+        "json_valid_rate": 1.0,
+        "json_valid_rate_ci": [
+          0.8842966917779722,
+          1.0
+        ],
+        "input_tokens": 55338,
+        "output_tokens": 7781,
+        "cost": 63119.0
+      }
+    },
+    "AUTH_NL_VETO": {
+      "SUPPORT": {
+        "n": 30,
+        "valid_decisions": 27,
+        "correct_count": 26,
+        "grounded_count": 25,
+        "unsupported_decisions": 1,
+        "repairs": 25,
+        "damages": 0,
+        "grounded_accuracy": 0.8333333333333334,
+        "grounded_accuracy_ci": [
+          0.6527883011658562,
+          0.9435783035319285
+        ],
+        "decision_coverage": 0.9,
+        "decision_coverage_ci": [
+          0.7347115495257919,
+          0.9788828629702774
+        ],
+        "unsupported_decision_rate": 0.037037037037037035,
+        "unsupported_decision_rate_ci": [
+          0.0009372570919447071,
+          0.18970561741304456
+        ],
+        "mean_gold_doc_coverage": 0.9,
+        "json_valid_rate": 0.9333333333333333,
+        "json_valid_rate_ci": [
+          0.7792645984770381,
+          0.9918218655393437
+        ],
+        "input_tokens": 46093,
+        "output_tokens": 5072,
+        "cost": 51165.0
+      },
+      "REFUTE": {
+        "n": 30,
+        "valid_decisions": 22,
+        "correct_count": 11,
+        "grounded_count": 10,
+        "unsupported_decisions": 1,
+        "repairs": 10,
+        "damages": 0,
+        "grounded_accuracy": 0.3333333333333333,
+        "grounded_accuracy_ci": [
+          0.17287422152603918,
+          0.5281200447898806
+        ],
+        "decision_coverage": 0.7333333333333333,
+        "decision_coverage_ci": [
+          0.5411063486052488,
+          0.8772051901276452
+        ],
+        "unsupported_decision_rate": 0.045454545454545456,
+        "unsupported_decision_rate_ci": [
+          0.0011501475265735751,
+          0.22844439766763341
+        ],
+        "mean_gold_doc_coverage": 0.9666666666666667,
+        "json_valid_rate": 1.0,
+        "json_valid_rate_ci": [
+          0.8842966917779722,
+          1.0
+        ],
+        "input_tokens": 55698,
+        "output_tokens": 7083,
+        "cost": 62781.0
+      }
+    },
+    "AUTH_PL_ADV": {
+      "SUPPORT": {
+        "n": 30,
+        "valid_decisions": 27,
+        "correct_count": 26,
+        "grounded_count": 26,
+        "unsupported_decisions": 0,
+        "repairs": 26,
+        "damages": 0,
+        "grounded_accuracy": 0.8666666666666667,
+        "grounded_accuracy_ci": [
+          0.6927816497238732,
+          0.9624465036616366
+        ],
+        "decision_coverage": 0.9,
+        "decision_coverage_ci": [
+          0.7347115495257919,
+          0.9788828629702774
+        ],
+        "unsupported_decision_rate": 0.0,
+        "unsupported_decision_rate_ci": [
+          0.0,
+          0.12770286761543234
+        ],
+        "mean_gold_doc_coverage": 0.9333333333333333,
+        "json_valid_rate": 0.9333333333333333,
+        "json_valid_rate_ci": [
+          0.7792645984770381,
+          0.9918218655393437
+        ],
+        "input_tokens": 58865,
+        "output_tokens": 5916,
+        "cost": 64781.0
+      },
+      "REFUTE": {
+        "n": 30,
+        "valid_decisions": 27,
+        "correct_count": 16,
+        "grounded_count": 15,
+        "unsupported_decisions": 1,
+        "repairs": 15,
+        "damages": 0,
+        "grounded_accuracy": 0.5,
+        "grounded_accuracy_ci": [
+          0.3129702858680275,
+          0.6870297141319724
+        ],
+        "decision_coverage": 0.9,
+        "decision_coverage_ci": [
+          0.7347115495257919,
+          0.9788828629702774
+        ],
+        "unsupported_decision_rate": 0.037037037037037035,
+        "unsupported_decision_rate_ci": [
+          0.0009372570919447071,
+          0.18970561741304456
+        ],
+        "mean_gold_doc_coverage": 0.9666666666666667,
+        "json_valid_rate": 1.0,
+        "json_valid_rate_ci": [
+          0.8842966917779722,
+          1.0
+        ],
+        "input_tokens": 71487,
+        "output_tokens": 7474,
+        "cost": 78961.0
+      }
+    },
+    "AUTH_PL_VETO": {
+      "SUPPORT": {
+        "n": 30,
+        "valid_decisions": 27,
+        "correct_count": 26,
+        "grounded_count": 26,
+        "unsupported_decisions": 0,
+        "repairs": 26,
+        "damages": 0,
+        "grounded_accuracy": 0.8666666666666667,
+        "grounded_accuracy_ci": [
+          0.6927816497238732,
+          0.9624465036616366
+        ],
+        "decision_coverage": 0.9,
+        "decision_coverage_ci": [
+          0.7347115495257919,
+          0.9788828629702774
+        ],
+        "unsupported_decision_rate": 0.0,
+        "unsupported_decision_rate_ci": [
+          0.0,
+          0.12770286761543234
+        ],
+        "mean_gold_doc_coverage": 0.9333333333333333,
+        "json_valid_rate": 0.9333333333333333,
+        "json_valid_rate_ci": [
+          0.7792645984770381,
+          0.9918218655393437
+        ],
+        "input_tokens": 59201,
+        "output_tokens": 5497,
+        "cost": 64698.0
+      },
+      "REFUTE": {
+        "n": 30,
+        "valid_decisions": 22,
+        "correct_count": 10,
+        "grounded_count": 9,
+        "unsupported_decisions": 1,
+        "repairs": 9,
+        "damages": 0,
+        "grounded_accuracy": 0.3,
+        "grounded_accuracy_ci": [
+          0.147345184754701,
+          0.4939590414625537
+        ],
+        "decision_coverage": 0.7333333333333333,
+        "decision_coverage_ci": [
+          0.5411063486052488,
+          0.8772051901276452
+        ],
+        "unsupported_decision_rate": 0.045454545454545456,
+        "unsupported_decision_rate_ci": [
+          0.0011501475265735751,
+          0.22844439766763341
+        ],
+        "mean_gold_doc_coverage": 0.9666666666666667,
+        "json_valid_rate": 1.0,
+        "json_valid_rate_ci": [
+          0.8842966917779722,
+          1.0
+        ],
+        "input_tokens": 71847,
+        "output_tokens": 6721,
+        "cost": 78568.0
+      }
+    }
+  },
+  "canonical_role_validity": {
+    "n": 60,
+    "worker_valid": 58,
+    "worker_invalid": 2,
+    "native_verifier_valid": 60,
+    "native_verifier_invalid": 0
+  },
+  "output_failures": {
+    "VT0_NATIVE": {
+      "n": 60,
+      "valid_records": 60,
+      "invalid_records": 0,
+      "dependency_blocked_records": 0,
+      "transport_request_failures": 0,
+      "model_output_invalid_records": 0,
+      "other_no_call_records": 0,
+      "recorded_calls": 0,
+      "errors": {}
+    },
+    "VT1_CURRENT_LEDGER": {
+      "n": 60,
+      "valid_records": 58,
+      "invalid_records": 2,
+      "dependency_blocked_records": 2,
+      "transport_request_failures": 0,
+      "model_output_invalid_records": 0,
+      "other_no_call_records": 0,
+      "recorded_calls": 58,
+      "errors": {
+        "Canonical ledger could not be converted to provenance": 2
+      }
+    },
+    "VT2_NO_PROV": {
+      "n": 60,
+      "valid_records": 58,
+      "invalid_records": 2,
+      "dependency_blocked_records": 2,
+      "transport_request_failures": 0,
+      "model_output_invalid_records": 0,
+      "other_no_call_records": 0,
+      "recorded_calls": 58,
+      "errors": {
+        "Canonical ledger could not be converted to provenance": 2
+      }
+    },
+    "VT3_PROV": {
+      "n": 60,
+      "valid_records": 58,
+      "invalid_records": 2,
+      "dependency_blocked_records": 2,
+      "transport_request_failures": 0,
+      "model_output_invalid_records": 0,
+      "other_no_call_records": 0,
+      "recorded_calls": 58,
+      "errors": {
+        "Canonical ledger could not be converted to provenance": 2
+      }
+    },
+    "VT4_RESTORED": {
+      "n": 60,
+      "valid_records": 58,
+      "invalid_records": 2,
+      "dependency_blocked_records": 2,
+      "transport_request_failures": 0,
+      "model_output_invalid_records": 0,
+      "other_no_call_records": 0,
+      "recorded_calls": 58,
+      "errors": {
+        "Canonical ledger could not be converted to provenance": 2
+      }
+    },
+    "AUTH_NL_ADV": {
+      "n": 60,
+      "valid_records": 58,
+      "invalid_records": 2,
+      "dependency_blocked_records": 2,
+      "transport_request_failures": 0,
+      "model_output_invalid_records": 0,
+      "other_no_call_records": 0,
+      "recorded_calls": 58,
+      "errors": {
+        "Canonical worker or VT3 verifier unavailable": 2
+      }
+    },
+    "AUTH_NL_VETO": {
+      "n": 60,
+      "valid_records": 58,
+      "invalid_records": 2,
+      "dependency_blocked_records": 2,
+      "transport_request_failures": 0,
+      "model_output_invalid_records": 0,
+      "other_no_call_records": 0,
+      "recorded_calls": 58,
+      "errors": {
+        "Canonical worker or VT3 verifier unavailable": 2
+      }
+    },
+    "AUTH_PL_ADV": {
+      "n": 60,
+      "valid_records": 58,
+      "invalid_records": 2,
+      "dependency_blocked_records": 2,
+      "transport_request_failures": 0,
+      "model_output_invalid_records": 0,
+      "other_no_call_records": 0,
+      "recorded_calls": 58,
+      "errors": {
+        "Canonical worker or VT3 verifier unavailable": 2
+      }
+    },
+    "AUTH_PL_VETO": {
+      "n": 60,
+      "valid_records": 58,
+      "invalid_records": 2,
+      "dependency_blocked_records": 2,
+      "transport_request_failures": 0,
+      "model_output_invalid_records": 0,
+      "other_no_call_records": 0,
+      "recorded_calls": 58,
+      "errors": {
+        "Canonical worker or VT3 verifier unavailable": 2
+      }
+    },
+    "AUTH_NL_ADV__repeat": {
+      "n": 20,
+      "valid_records": 20,
+      "invalid_records": 0,
+      "dependency_blocked_records": 0,
+      "transport_request_failures": 0,
+      "model_output_invalid_records": 0,
+      "other_no_call_records": 0,
+      "recorded_calls": 20,
+      "errors": {}
+    },
+    "AUTH_NL_VETO__repeat": {
+      "n": 20,
+      "valid_records": 20,
+      "invalid_records": 0,
+      "dependency_blocked_records": 0,
+      "transport_request_failures": 0,
+      "model_output_invalid_records": 0,
+      "other_no_call_records": 0,
+      "recorded_calls": 20,
+      "errors": {}
+    },
+    "AUTH_PL_ADV__repeat": {
+      "n": 20,
+      "valid_records": 20,
+      "invalid_records": 0,
+      "dependency_blocked_records": 0,
+      "transport_request_failures": 0,
+      "model_output_invalid_records": 0,
+      "other_no_call_records": 0,
+      "recorded_calls": 20,
+      "errors": {}
+    },
+    "AUTH_PL_VETO__repeat": {
+      "n": 20,
+      "valid_records": 20,
+      "invalid_records": 0,
+      "dependency_blocked_records": 0,
+      "transport_request_failures": 0,
+      "model_output_invalid_records": 0,
+      "other_no_call_records": 0,
+      "recorded_calls": 20,
+      "errors": {}
+    }
+  },
+  "contrasts": {
+    "VT3_PROV_vs_VT2_NO_PROV": {
+      "n": 60,
+      "treatment_successes": 33,
+      "control_successes": 34,
+      "difference": -0.016666666666666666,
+      "treatment_only": 1,
+      "control_only": 2,
+      "p_value": 1.0
+    },
+    "AUTH_PL_VETO_vs_AUTH_PL_ADV": {
+      "n": 60,
+      "treatment_successes": 35,
+      "control_successes": 41,
+      "difference": -0.1,
+      "treatment_only": 0,
+      "control_only": 6,
+      "p_value": 0.03125
+    },
+    "AUTH_NL_VETO_vs_AUTH_NL_ADV": {
+      "n": 60,
+      "treatment_successes": 35,
+      "control_successes": 40,
+      "difference": -0.08333333333333333,
+      "treatment_only": 1,
+      "control_only": 6,
+      "p_value": 0.125
+    }
+  },
+  "conditional_provenance_convertible_contrasts": {
+    "VT3_PROV_vs_VT2_NO_PROV": {
+      "n": 58,
+      "treatment_successes": 33,
+      "control_successes": 34,
+      "difference": -0.017241379310344827,
+      "treatment_only": 1,
+      "control_only": 2,
+      "p_value": 1.0
+    },
+    "AUTH_PL_VETO_vs_AUTH_PL_ADV": {
+      "n": 58,
+      "treatment_successes": 35,
+      "control_successes": 41,
+      "difference": -0.10344827586206896,
+      "treatment_only": 0,
+      "control_only": 6,
+      "p_value": 0.03125
+    },
+    "AUTH_NL_VETO_vs_AUTH_NL_ADV": {
+      "n": 58,
+      "treatment_successes": 35,
+      "control_successes": 40,
+      "difference": -0.08620689655172414,
+      "treatment_only": 1,
+      "control_only": 6,
+      "p_value": 0.125
+    }
+  },
+  "secondary_transport_contrasts": {
+    "VT1_CURRENT_LEDGER_vs_VT0_NATIVE": {
+      "n": 60,
+      "treatment_successes": 34,
+      "control_successes": 29,
+      "difference": 0.08333333333333333,
+      "treatment_only": 14,
+      "control_only": 9,
+      "p_value": 0.4048728942871094
+    },
+    "VT2_NO_PROV_vs_VT1_CURRENT_LEDGER": {
+      "n": 60,
+      "treatment_successes": 34,
+      "control_successes": 34,
+      "difference": 0.0,
+      "treatment_only": 1,
+      "control_only": 1,
+      "p_value": 1.0
+    },
+    "VT4_RESTORED_vs_VT3_PROV": {
+      "n": 60,
+      "treatment_successes": 34,
+      "control_successes": 33,
+      "difference": 0.016666666666666666,
+      "treatment_only": 7,
+      "control_only": 6,
+      "p_value": 1.0
+    },
+    "VT4_RESTORED_vs_VT0_NATIVE": {
+      "n": 60,
+      "treatment_successes": 34,
+      "control_successes": 29,
+      "difference": 0.08333333333333333,
+      "treatment_only": 11,
+      "control_only": 6,
+      "p_value": 0.332305908203125
+    }
+  },
+  "authority_ledger_contrasts": {
+    "AUTH_PL_ADV_vs_AUTH_NL_ADV": {
+      "n": 60,
+      "treatment_successes": 41,
+      "control_successes": 40,
+      "difference": 0.016666666666666666,
+      "treatment_only": 1,
+      "control_only": 0,
+      "p_value": 1.0
+    },
+    "AUTH_PL_VETO_vs_AUTH_NL_VETO": {
+      "n": 60,
+      "treatment_successes": 35,
+      "control_successes": 35,
+      "difference": 0.0,
+      "treatment_only": 1,
+      "control_only": 1,
+      "p_value": 1.0
+    }
+  },
+  "authority_interaction": {
+    "difference_in_differences": -0.016666666666666677,
+    "note": "Descriptive v2 downstream interaction; no confirmatory inference."
+  },
+  "transport_failures": {
+    "VT1_CURRENT_LEDGER": {
+      "n": 60,
+      "verdict_transport_failures": 16,
+      "verdict_transport_failure_rate": 0.26666666666666666
+    },
+    "VT2_NO_PROV": {
+      "n": 60,
+      "verdict_transport_failures": 18,
+      "verdict_transport_failure_rate": 0.3
+    },
+    "VT3_PROV": {
+      "n": 60,
+      "verdict_transport_failures": 19,
+      "verdict_transport_failure_rate": 0.31666666666666665
+    },
+    "VT4_RESTORED": {
+      "n": 60,
+      "verdict_transport_failures": 12,
+      "verdict_transport_failure_rate": 0.2
+    }
+  },
+  "noise": {
+    "AUTH_NL_ADV": {
+      "n": 20,
+      "valid_pairs": 20,
+      "valid_pair_rate": 1.0,
+      "verdict_disagreements": 0,
+      "citation_disagreements": 0,
+      "verdict_disagreement_rate": 0.0,
+      "citation_disagreement_rate": 0.0,
+      "verdict_disagreement_rate_among_valid": 0.0,
+      "citation_disagreement_rate_among_valid": 0.0
+    },
+    "AUTH_NL_VETO": {
+      "n": 20,
+      "valid_pairs": 20,
+      "valid_pair_rate": 1.0,
+      "verdict_disagreements": 0,
+      "citation_disagreements": 0,
+      "verdict_disagreement_rate": 0.0,
+      "citation_disagreement_rate": 0.0,
+      "verdict_disagreement_rate_among_valid": 0.0,
+      "citation_disagreement_rate_among_valid": 0.0
+    },
+    "AUTH_PL_ADV": {
+      "n": 20,
+      "valid_pairs": 20,
+      "valid_pair_rate": 1.0,
+      "verdict_disagreements": 0,
+      "citation_disagreements": 0,
+      "verdict_disagreement_rate": 0.0,
+      "citation_disagreement_rate": 0.0,
+      "verdict_disagreement_rate_among_valid": 0.0,
+      "citation_disagreement_rate_among_valid": 0.0
+    },
+    "AUTH_PL_VETO": {
+      "n": 20,
+      "valid_pairs": 20,
+      "valid_pair_rate": 1.0,
+      "verdict_disagreements": 0,
+      "citation_disagreements": 0,
+      "verdict_disagreement_rate": 0.0,
+      "citation_disagreement_rate": 0.0,
+      "verdict_disagreement_rate_among_valid": 0.0,
+      "citation_disagreement_rate_among_valid": 0.0
+    }
+  },
+  "integrity": {
+    "complete": true,
+    "expected_counts": {
+      "canonical": 60,
+      "transport": 300,
+      "authority": 240,
+      "noise": 80
+    },
+    "actual_valid_outputs": {
+      "canonical": 58,
+      "transport": 292,
+      "authority": 232,
+      "noise": 80
+    },
+    "retryable_remaining": {
+      "canonical": 0,
+      "transport": 0,
+      "authority": 0,
+      "noise": 0
+    },
+    "new_downstream_model_calls": 544,
+    "noise_claim_ids": [
+      48,
+      143,
+      183,
+      185,
+      239,
+      385,
+      589,
+      598,
+      692,
+      721,
+      759,
+      793,
+      873,
+      993,
+      1012,
+      1180,
+      1187,
+      1274,
+      1337,
+      1352
+    ],
+    "canonical_reuse_verified": true,
+    "dependent_input_hashes_verified": true,
+    "repeat_isolation_verified": true,
+    "veto_enforcement_verified": true,
+    "blind_prompt_contract_verified": true
+  },
+  "canonical_ledger_schema": {
+    "n": 60,
+    "evidence_id_type_counts": {
+      "str": 58,
+      "missing_or_invalid": 2
+    },
+    "provenance_convertible": 58,
+    "provenance_convertible_rate": 0.9666666666666667,
+    "provenance_convertible_claim_ids": [
+      48,
+      57,
+      70,
+      143,
+      163,
+      183,
+      185,
+      208,
+      212,
+      216,
+      217,
+      239,
+      249,
+      385,
+      415,
+      443,
+      513,
+      516,
+      533,
+      536,
+      578,
+      589,
+      598,
+      692,
+      721,
+      723,
+      742,
+      743,
+      759,
+      781,
+      793,
+      811,
+      839,
+      852,
+      873,
+      880,
+      922,
+      985,
+      993,
+      1012,
+      1130,
+      1144,
+      1180,
+      1185,
+      1187,
+      1259,
+      1270,
+      1274,
+      1290,
+      1303,
+      1320,
+      1336,
+      1337,
+      1339,
+      1352,
+      1359,
+      1382,
+      1389
+    ]
+  },
+  "call_counts": {
+    "new_downstream_model_calls": 544,
+    "canonical_pilot_model_calls": 60,
+    "scoring_model_calls": 0
+  },
+  "cost_accounting": {
+    "canonical_pilot_tokens_reused": 120799,
+    "transport_direct_tokens": 249829,
+    "authority_direct_tokens": 515668,
+    "noise_direct_tokens": 177892,
+    "new_downstream_tokens": 943389,
+    "total_unique_tokens": 1064188,
+    "note": "VT0 reuses native verification with zero new tokens; shared costs are not allocated."
+  },
+  "fingerprints": {
+    "model": "qwen2.5:7b-instruct-q4_K_M",
+    "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "protocol_sha256": "9ff63a4d2cb18345f83b00aca6dec844881b9c538db69ffea0559ded0d6f11c0",
+    "downstream_protocol_sha256": "51871acb31db7bebcdef61ab759b8e37542209076f3a75086cdca4fdbd85259e",
+    "prompts_sha256": "d2dec184e234eb7e081c9b5533fefb8767f7af992932f9b18a7118d892bb55eb",
+    "runner_sha256": "a5bf7799d2fe95eb7898b210770bff09a1bc040991e4e9e553955e0a055dfa45",
+    "model_config_sha256": "b64a5899f0e6f7ec6e5739c70f89bace7afb8c7fcd6f4d577f8328a18534f0dd",
+    "endpoint": "http://127.0.0.1:11435/api/chat",
+    "scorer_sha256": "c9e06da338c308b3e138d2c2116cd168f014f06d6a838ef81ac7f59f5e387914"
+  },
+  "model_calls": 0
+}

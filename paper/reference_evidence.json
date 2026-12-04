@@ -1,0 +1,516 @@
+[
+  {
+    "entry_id": "wadden2020scifact",
+    "claim": "SciFact is the scientific claim-verification benchmark used by the pilot.",
+    "sources": [
+      "https://aclanthology.org/2020.emnlp-main.609/",
+      "https://api.crossref.org/works/10.18653%2Fv1%2F2020.emnlp-main.609"
+    ],
+    "found": {
+      "title": "Fact or Fiction: Verifying Scientific Claims",
+      "year": 2020,
+      "venue": "EMNLP 2020",
+      "pages": "7534-7550",
+      "doi": "10.18653/v1/2020.emnlp-main.609"
+    },
+    "verdict": "Verified",
+    "notes": "ACL Anthology and exact Crossref DOI metadata agree."
+  },
+  {
+    "entry_id": "allenai_scifact_release",
+    "claim": "The experiment used the official SciFact data release.",
+    "sources": [
+      "https://scifact.s3-us-west-2.amazonaws.com/release/latest/README.md",
+      "https://scifact.s3-us-west-2.amazonaws.com/release/latest/data.tar.gz?versionId=8LiW3OUBLBvhehDzrRdGD1ibIaXL.6PQ"
+    ],
+    "found": {
+      "publisher": "Allen Institute for Artificial Intelligence",
+      "s3_version_id": "8LiW3OUBLBvhehDzrRdGD1ibIaXL.6PQ",
+      "last_modified": "2021-01-26"
+    },
+    "verdict": "Verified",
+    "notes": "Version-pinned official release; no dataset DOI or semantic release tag was found."
+  },
+  {
+    "entry_id": "min2023factscore",
+    "claim": "FActScore evaluates factual precision at an atomic level in long-form generation.",
+    "sources": [
+      "https://aclanthology.org/2023.emnlp-main.741/",
+      "https://arxiv.org/abs/2305.14251"
+    ],
+    "found": {
+      "title": "FActScore: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation",
+      "year": 2023,
+      "venue": "EMNLP 2023",
+      "pages": "12076-12100",
+      "doi": "10.18653/v1/2023.emnlp-main.741"
+    },
+    "verdict": "Verified",
+    "notes": "ACL and arXiv agree; arXiv confirms the full printed name Pang Wei Koh."
+  },
+  {
+    "entry_id": "liu2023verifiability",
+    "claim": "Verifiability requires comprehensive citation support and accurate citations.",
+    "sources": [
+      "https://aclanthology.org/2023.findings-emnlp.467/",
+      "https://arxiv.org/abs/2304.09848"
+    ],
+    "found": {
+      "title": "Evaluating Verifiability in Generative Search Engines",
+      "authors": [
+        "Nelson Liu",
+        "Tianyi Zhang",
+        "Percy Liang"
+      ],
+      "year": 2023,
+      "venue": "Findings of EMNLP 2023",
+      "pages": "7001-7025",
+      "doi": "10.18653/v1/2023.findings-emnlp.467"
+    },
+    "verdict": "Verified",
+    "notes": "Both official records define citation recall and citation precision in the same way."
+  },
+  {
+    "entry_id": "lewis2020rag",
+    "claim": "RAG combines parametric and non-parametric memory for knowledge-intensive generation.",
+    "sources": [
+      "https://proceedings.neurips.cc/paper/2020/hash/6b493230205f780e1bc26945df7481e5-Abstract.html",
+      "https://arxiv.org/abs/2005.11401"
+    ],
+    "found": {
+      "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+      "year": 2020,
+      "venue": "NeurIPS 2020",
+      "author_count": 12
+    },
+    "verdict": "Verified",
+    "notes": "NeurIPS official proceedings and arXiv confirm the full author list and abstract."
+  },
+  {
+    "entry_id": "park2023generative",
+    "claim": "Generative agents use memory streams, reflection, retrieval, and planning.",
+    "sources": [
+      "https://dl.acm.org/doi/10.1145/3586183.3606763",
+      "https://arxiv.org/abs/2304.03442"
+    ],
+    "found": {
+      "title": "Generative Agents: Interactive Simulacra of Human Behavior",
+      "year": 2023,
+      "venue": "UIST 2023",
+      "pages": "1-22",
+      "doi": "10.1145/3586183.3606763"
+    },
+    "verdict": "Verified",
+    "notes": "ACM DOI metadata and the official arXiv record agree; the ACM page returned HTTP 403 during fetch."
+  },
+  {
+    "entry_id": "packer2023memgpt",
+    "claim": "MemGPT treats external or tiered memory as part of an LLM operating-system design.",
+    "sources": [
+      "https://research.memgpt.ai/",
+      "https://arxiv.org/abs/2310.08560"
+    ],
+    "found": {
+      "title": "MemGPT: Towards LLMs as Operating Systems",
+      "year": 2023,
+      "arxiv": "2310.08560"
+    },
+    "verdict": "Verified",
+    "notes": "Cited as a preprint, matching the official project and arXiv records."
+  },
+  {
+    "entry_id": "madaan2023selfrefine",
+    "claim": "Self-Refine is an established iterative self-feedback mechanism.",
+    "sources": [
+      "https://proceedings.neurips.cc/paper_files/paper/2023/hash/91edff07232fb1b55a505a9e9f6c0ff3-Abstract-Conference.html",
+      "https://arxiv.org/abs/2303.17651"
+    ],
+    "found": {
+      "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+      "year": 2023,
+      "venue": "NeurIPS 2023",
+      "pages": "46534-46594",
+      "doi": "10.52202/075280-2019"
+    },
+    "verdict": "Verified",
+    "notes": "Official NeurIPS record and arXiv agree on title, authors, and mechanism."
+  },
+  {
+    "entry_id": "huang2024selfcorrect",
+    "claim": "Intrinsic self-correction can degrade reasoning when external feedback is absent.",
+    "sources": [
+      "https://proceedings.iclr.cc/paper_files/paper/2024/hash/8b4add8b0aa8749d80a34ca5d941c355-Abstract-Conference.html",
+      "https://arxiv.org/abs/2310.01798"
+    ],
+    "found": {
+      "title": "Large Language Models Cannot Self-Correct Reasoning Yet",
+      "year": 2024,
+      "venue": "ICLR 2024",
+      "pages": "32808-32824"
+    },
+    "verdict": "Verified",
+    "notes": "Official ICLR abstract and arXiv support the stated caution."
+  },
+  {
+    "entry_id": "hong2024metagpt",
+    "claim": "MetaGPT demonstrates role-specialized multi-agent communication.",
+    "sources": [
+      "https://iclr.cc/virtual/2024/oral/19756",
+      "https://arxiv.org/html/2308.00352v5"
+    ],
+    "found": {
+      "title": "MetaGPT: Meta Programming for A Multi-Agent Collaborative Framework",
+      "year": 2024,
+      "venue": "ICLR 2024",
+      "pages": "23247-23275",
+      "author_count": 15
+    },
+    "verdict": "Verified",
+    "notes": "Official ICLR and arXiv records agree on the ordered author list; official spellings are preserved."
+  },
+  {
+    "entry_id": "qwen2025qwen25technicalreport",
+    "claim": "The study uses the Qwen2.5 model family.",
+    "sources": [
+      "https://arxiv.org/abs/2412.15115",
+      "https://qwenlm.github.io/blog/qwen2.5/"
+    ],
+    "found": {
+      "title": "Qwen2.5 Technical Report",
+      "year": 2025,
+      "arxiv": "2412.15115",
+      "doi": "10.48550/arXiv.2412.15115"
+    },
+    "verdict": "Verified",
+    "notes": "arXiv v2 and the official Qwen project blog confirm the model family and report."
+  },
+  {
+    "entry_id": "ollama_qwen25_7b",
+    "claim": "Ollama provides the exact qwen2.5:7b model and Q4_K_M quantization used in execution.",
+    "sources": [
+      "https://ollama.com/library/qwen2.5:7b",
+      "https://registry.ollama.ai/v2/library/qwen2.5/manifests/7b"
+    ],
+    "found": {
+      "model": "qwen2.5:7b",
+      "quantization": "Q4_K_M",
+      "parameters_billion": 7.62,
+      "size_gb": 4.7
+    },
+    "verdict": "Verified",
+    "notes": "Official Ollama model page and registry manifest agree; model digest is separately recorded in the frozen artifacts."
+  },
+  {
+    "entry_id": "clopper1934",
+    "claim": "Exact binomial confidence intervals use the Clopper-Pearson method.",
+    "sources": [
+      "https://academic.oup.com/biomet/article-lookup/doi/10.1093/biomet/26.4.404",
+      "https://api.crossref.org/works/10.1093%2Fbiomet%2F26.4.404"
+    ],
+    "found": {
+      "title": "The Use of Confidence or Fiducial Limits Illustrated in the Case of the Binomial",
+      "year": 1934,
+      "journal": "Biometrika",
+      "volume": 26,
+      "issue": 4,
+      "pages": "404-413",
+      "doi": "10.1093/biomet/26.4.404"
+    },
+    "verdict": "Verified",
+    "notes": "Publisher DOI landing page and exact Crossref metadata agree."
+  },
+  {
+    "entry_id": "nosek2018preregistration",
+    "claim": "Preregistration separates prediction from postdiction and supports transparent exploratory reporting.",
+    "sources": [
+      "https://api.crossref.org/works/10.1073%2Fpnas.1708274114",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC5856500/"
+    ],
+    "found": {
+      "title": "The preregistration revolution",
+      "year": 2018,
+      "journal": "PNAS",
+      "volume": 115,
+      "issue": 11,
+      "pages": "2600-2606",
+      "doi": "10.1073/pnas.1708274114"
+    },
+    "verdict": "Verified",
+    "notes": "Exact Crossref metadata and PMC full text agree; PMC supports the prediction/postdiction distinction."
+  },
+  {
+    "entry_id": "wasserstein2016asa",
+    "claim": "A pilot Gate should not be interpreted as a confirmatory p-value decision or evidence of equivalence.",
+    "sources": [
+      "https://api.crossref.org/works/10.1080%2F00031305.2016.1154108",
+      "https://www.amstat.org/asa/files/pdfs/p-valuestatement.pdf"
+    ],
+    "found": {
+      "title": "The ASA Statement on p-Values: Context, Process, and Purpose",
+      "year": 2016,
+      "journal": "The American Statistician",
+      "volume": 70,
+      "issue": 2,
+      "pages": "129-133",
+      "doi": "10.1080/00031305.2016.1154108"
+    },
+    "verdict": "Verified",
+    "notes": "Exact metadata verified from Crossref and the official ASA PDF; no numerical result in the manuscript depends on this source."
+  },
+  {
+    "entry_id": "thorne2018fever",
+    "claim": "FEVER is a large-scale fact-extraction and verification benchmark.",
+    "sources": [
+      "https://aclanthology.org/N18-1074/",
+      "https://api.crossref.org/works/10.18653%2Fv1%2FN18-1074"
+    ],
+    "found": {
+      "title": "FEVER: a Large-scale Dataset for Fact Extraction and VERification",
+      "year": 2018,
+      "venue": "Proceedings of the 2018 Conference of the North American Chapter of\n          the Association for Computational Linguistics: Human Language\n          Technologies, Volume 1 (Long Papers)",
+      "doi": "10.18653/v1/N18-1074"
+    },
+    "verdict": "Verified",
+    "notes": "Official landing page and DOI registry metadata agree."
+  },
+  {
+    "entry_id": "wadden2022scifactopen",
+    "claim": "Open-domain scientific claim verification extends SciFact beyond a fixed evidence pool.",
+    "sources": [
+      "https://aclanthology.org/2022.findings-emnlp.347/",
+      "https://api.crossref.org/works/10.18653%2Fv1%2F2022.findings-emnlp.347"
+    ],
+    "found": {
+      "title": "SciFact-Open: Towards open-domain scientific claim verification",
+      "year": 2022,
+      "venue": "Findings of the Association for Computational Linguistics: EMNLP 2022",
+      "doi": "10.18653/v1/2022.findings-emnlp.347"
+    },
+    "verdict": "Verified",
+    "notes": "Official landing page and DOI registry metadata agree."
+  },
+  {
+    "entry_id": "wadden2022multivers",
+    "claim": "MultiVerS is a representative scientific claim verification method using weak supervision and full-document context.",
+    "sources": [
+      "https://aclanthology.org/2022.findings-naacl.6/",
+      "https://api.crossref.org/works/10.18653%2Fv1%2F2022.findings-naacl.6"
+    ],
+    "found": {
+      "title": "MultiVerS: Improving scientific claim verification with weak supervision and full-document context",
+      "year": 2022,
+      "venue": "Findings of the Association for Computational Linguistics: NAACL 2022",
+      "doi": "10.18653/v1/2022.findings-naacl.6"
+    },
+    "verdict": "Verified",
+    "notes": "Official landing page and DOI registry metadata agree."
+  },
+  {
+    "entry_id": "jiang2024lostinthemiddle",
+    "claim": "Long-context position affects how language models use evidence, motivating controlled evidence transport.",
+    "sources": [
+      "https://direct.mit.edu/tacl/article/doi/10.1162/tacl_a_00638/119630/Lost-in-the-Middle-How-Language-Models-Use-Long",
+      "https://api.crossref.org/works/10.1162%2Ftacl_a_00638"
+    ],
+    "found": {
+      "title": "Lost in the Middle: How Language Models Use Long Contexts",
+      "year": 2024,
+      "venue": "Transactions of the Association for Computational Linguistics",
+      "doi": "10.1162/tacl_a_00638"
+    },
+    "verdict": "Verified",
+    "notes": "Verified via DOI redirect to the official MIT Press/TACL landing page (WebFetch)."
+  },
+  {
+    "entry_id": "manakul2023selfcheckgpt",
+    "claim": "Black-box consistency sampling is an alternative hallucination-detection path that the present verifier design does not use.",
+    "sources": [
+      "https://aclanthology.org/2023.emnlp-main.557/",
+      "https://api.crossref.org/works/10.18653%2Fv1%2F2023.emnlp-main.557"
+    ],
+    "found": {
+      "title": "SelfCheckGPT: Zero-Resource Black-Box Hallucination Detection for Generative Large Language Models",
+      "year": 2023,
+      "venue": "Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing",
+      "doi": "10.18653/v1/2023.emnlp-main.557"
+    },
+    "verdict": "Verified",
+    "notes": "Official landing page and DOI registry metadata agree."
+  },
+  {
+    "entry_id": "gao2023rarr",
+    "claim": "Research-and-revise systems use retrieved evidence to revise claims, a different mechanism from separating evidence transport and authority.",
+    "sources": [
+      "https://aclanthology.org/2023.acl-long.910/",
+      "https://api.crossref.org/works/10.18653%2Fv1%2F2023.acl-long.910"
+    ],
+    "found": {
+      "title": "RARR: Researching and Revising What Language Models Say, Using Language Models",
+      "year": 2023,
+      "venue": "Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+      "doi": "10.18653/v1/2023.acl-long.910"
+    },
+    "verdict": "Verified",
+    "notes": "Official landing page and DOI registry metadata agree."
+  },
+  {
+    "entry_id": "mcnemar1947",
+    "claim": "The exact two-sided McNemar test assesses paired correlated proportions.",
+    "sources": [
+      "https://link.springer.com/article/10.1007/BF02295996",
+      "https://api.crossref.org/works/10.1007%2Fbf02295996"
+    ],
+    "found": {
+      "title": "Note on the Sampling Error of the Difference Between Correlated Proportions or Percentages",
+      "year": 1947,
+      "venue": "Psychometrika",
+      "doi": "10.1007/bf02295996"
+    },
+    "verdict": "Verified",
+    "notes": "Verified via the official Springer page: Quinn McNemar, Psychometrika 12, 153-157 (1947)."
+  },
+  {
+    "entry_id": "ji2023hallucinationsurvey",
+    "claim": "Correct labels and grounded reliability are distinct objectives in natural language generation.",
+    "sources": [
+      "https://dl.acm.org/doi/10.1145/3571730",
+      "https://api.crossref.org/works/10.1145%2F3571730"
+    ],
+    "found": {
+      "title": "Survey of Hallucination in Natural Language Generation",
+      "year": 2023,
+      "venue": "ACM Computing Surveys",
+      "doi": "10.1145/3571730"
+    },
+    "verdict": "Verified",
+    "notes": "Verified via the official ACM page: ACM Computing Surveys 55(12), Article 248 (2023)."
+  },
+  {
+    "entry_id": "jiang2020hover",
+    "claim": "HoVer is a many-hop fact extraction and claim verification benchmark, which this study does not cover.",
+    "sources": [
+      "https://aclanthology.org/2020.findings-emnlp.309/",
+      "https://api.crossref.org/works/10.18653%2Fv1%2F2020.findings-emnlp.309"
+    ],
+    "found": {
+      "title": "HoVer: A Dataset for Many-Hop Fact Extraction And Claim Verification",
+      "year": 2020,
+      "venue": "Findings of the Association for Computational Linguistics: EMNLP 2020",
+      "doi": "10.18653/v1/2020.findings-emnlp.309"
+    },
+    "verdict": "Verified",
+    "notes": "Official landing page and DOI registry metadata agree."
+  },
+  {
+    "entry_id": "vladika2024knowledgesources",
+    "claim": "Knowledge-source choice affects open-domain scientific claim verification results.",
+    "sources": [
+      "https://aclanthology.org/2024.eacl-long.128/",
+      "https://api.crossref.org/works/10.18653%2Fv1%2F2024.eacl-long.128"
+    ],
+    "found": {
+      "title": "Comparing Knowledge Sources for Open-Domain Scientific Claim Verification",
+      "year": 2024,
+      "venue": "Proceedings of the 18th Conference of the European Chapter of the Association for Computational Linguistics (Volume 1: Long Papers)",
+      "doi": "10.18653/v1/2024.eacl-long.128"
+    },
+    "verdict": "Verified",
+    "notes": "Official landing page and DOI registry metadata agree."
+  },
+  {
+    "entry_id": "es2024ragas",
+    "claim": "RAGAs is an automated framework for evaluating retrieval-augmented generation.",
+    "sources": [
+      "https://aclanthology.org/2024.eacl-demo.16/",
+      "https://api.crossref.org/works/10.18653%2Fv1%2F2024.eacl-demo.16"
+    ],
+    "found": {
+      "title": "RAGAs: Automated Evaluation of Retrieval Augmented Generation",
+      "year": 2024,
+      "venue": "Proceedings of the 18th Conference of the European Chapter of the Association for Computational Linguistics: System Demonstrations",
+      "doi": "10.18653/v1/2024.eacl-demo.16"
+    },
+    "verdict": "Verified",
+    "notes": "Official landing page and DOI registry metadata agree."
+  },
+  {
+    "entry_id": "zheng2023llmasjudge",
+    "claim": "LLM judges can approximate human preferences but show position, verbosity and self-enhancement biases.",
+    "sources": [
+      "https://proceedings.neurips.cc/paper_files/paper/2023/hash/91f18a1287b398d378ef22505bf41832-Abstract.html",
+      "https://api.crossref.org/works/10.52202%2F075280-2020"
+    ],
+    "found": {
+      "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+      "year": 2023,
+      "venue": "Advances in Neural Information Processing Systems 36",
+      "doi": "10.52202/075280-2020"
+    },
+    "verdict": "Verified",
+    "notes": "Verified via the official NeurIPS proceedings abstract page, which prints DOI 10.52202/075280-2020."
+  },
+  {
+    "entry_id": "jiang2023llmlingua",
+    "claim": "Prompt compression changes the evidence available to a language model.",
+    "sources": [
+      "https://aclanthology.org/2023.emnlp-main.825/",
+      "https://api.crossref.org/works/10.18653%2Fv1%2F2023.emnlp-main.825"
+    ],
+    "found": {
+      "title": "LLMLingua: Compressing Prompts for Accelerated Inference of Large Language Models",
+      "year": 2023,
+      "venue": "Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing",
+      "doi": "10.18653/v1/2023.emnlp-main.825"
+    },
+    "verdict": "Verified",
+    "notes": "Official landing page and DOI registry metadata agree."
+  },
+  {
+    "entry_id": "qian2024chatdev",
+    "claim": "Multi-role communication frameworks do not by themselves establish independent validation.",
+    "sources": [
+      "https://aclanthology.org/2024.acl-long.810/",
+      "https://api.crossref.org/works/10.18653%2Fv1%2F2024.acl-long.810"
+    ],
+    "found": {
+      "title": "ChatDev: Communicative Agents for Software Development",
+      "year": 2024,
+      "venue": "Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+      "doi": "10.18653/v1/2024.acl-long.810"
+    },
+    "verdict": "Verified",
+    "notes": "Official landing page and DOI registry metadata agree."
+  },
+  {
+    "entry_id": "wu2023autogen",
+    "claim": "AutoGen is a multi-agent conversation framework, cited here as an arXiv preprint.",
+    "sources": [
+      "https://arxiv.org/abs/2308.08155",
+      "https://api.datacite.org/dois/10.48550%2FarXiv.2308.08155"
+    ],
+    "found": {
+      "title": "AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation",
+      "year": 2023,
+      "venue": "arXiv preprint",
+      "doi": "10.48550/arXiv.2308.08155"
+    },
+    "verdict": "Verified",
+    "notes": "Official landing page and DOI registry metadata agree."
+  },
+  {
+    "entry_id": "wu2024keycondition",
+    "claim": "Self-correction can improve when key conditions are verified externally, which motivates the present authority contrast.",
+    "sources": [
+      "https://aclanthology.org/2024.emnlp-main.714/",
+      "https://api.crossref.org/works/10.18653%2Fv1%2F2024.emnlp-main.714"
+    ],
+    "found": {
+      "title": "Large Language Models Can Self-Correct with Key Condition Verification",
+      "year": 2024,
+      "venue": "Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing",
+      "doi": "10.18653/v1/2024.emnlp-main.714"
+    },
+    "verdict": "Verified",
+    "notes": "Official landing page and DOI registry metadata agree."
+  }
+]

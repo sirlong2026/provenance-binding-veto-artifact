@@ -1,0 +1,38 @@
+{
+  "version": 2,
+  "name": "ac_v2_downstream_authorization",
+  "status": "downstream_authorized",
+  "approved_date": "2026-11-29",
+  "authorization_source": "explicit_user_approval",
+  "user_approval_text": "授权给你，继续",
+  "authorized": true,
+  "scope": "v2 A+C 60-claim downstream transport and authority mechanism experiment with 20-claim repeat-noise controls only",
+  "base_protocol": "configs/ac_v2_protocol.json",
+  "base_protocol_sha256": "9ff63a4d2cb18345f83b00aca6dec844881b9c538db69ffea0559ded0d6f11c0",
+  "pilot_gate_path": "results/ac_v2/pilot/gate.json",
+  "pilot_gate_path_sha256": "3b2b0647ca83d36a7df1e2d9ace38a0f45b7c2ac7dbda2fb11fb2be897c150de",
+  "pilot_gate": {
+    "passed": true,
+    "decision": "ELIGIBLE_FOR_EXPLICIT_DOWNSTREAM_APPROVAL"
+  },
+  "canonical_path": "results/ac_v2/pilot/canonical.jsonl",
+  "canonical_path_sha256": "70dcd749bd6a1219bc09227cfccabb8610e3a6a4ca909ec010db25f17c28c015",
+  "expected_claims": 60,
+  "expected_records": {
+    "transport": 300,
+    "authority": 240,
+    "repeat_noise": 80
+  },
+  "maximum_planned_new_model_calls": 552,
+  "frozen_contracts": {
+    "prompts_sha256": "d2dec184e234eb7e081c9b5533fefb8767f7af992932f9b18a7118d892bb55eb",
+    "model_config_sha256": "b64a5899f0e6f7ec6e5739c70f89bace7afb8c7fcd6f4d577f8328a18534f0dd",
+    "base_ac_protocol_sha256": "aaedd1275ab5604a22af5b0eb97c9cc3ca1ac86f1cc21ffb2fa924c54b30495b"
+  },
+  "retry_policy": "transport_failures_only",
+  "preserve_model_failures": true,
+  "primary_denominator": "all 60 claims including dependency-blocked records",
+  "repeat_rows_in_primary_contrasts": false,
+  "stage2_authorized": false,
+  "stage2_note": "The 300-claim full split remains locked and requires separate explicit authorization."
+}

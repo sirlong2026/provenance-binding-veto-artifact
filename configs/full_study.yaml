@@ -1,0 +1,13 @@
+status: contingent_on_pilot_gate_and_authorization
+manifest: results/full_study_manifest.csv
+total: 300
+support: 150
+refute: 150
+composition:
+  held_out_dev: 20
+  official_train: 280
+split_seed: 20261127
+seed: 20261127
+distractors_per_claim: 2
+conditions: [A, B, C, D, E]
+same_model_checkpoint_quantization_and_prompts_as_pilot: true
