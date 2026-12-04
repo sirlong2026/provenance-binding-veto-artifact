@@ -40,3 +40,14 @@ python -m scripts.score_ac_v2_downstream --run-dir <path/to/frozen/runs>
 
 This artifact is archived at <https://doi.org/10.5281/zenodo.24828281>
 (Zenodo record <https://zenodo.org/records/24828281>, version `V1.001`).
+
+## License
+
+Released under the Creative Commons Attribution 4.0 International License
+(CC BY 4.0); see `LICENSE` for the full legal code and
+<https://creativecommons.org/licenses/by/4.0/> for a human-readable summary.
+This matches the license recorded for the Zenodo archive.
+
+Attribution: Wensheng Huang, *Provenance-Linked Evidence and Binding Veto:
+Auditability Gains Without Grounded-Correctness Gains*, DOI
+`10.5281/zenodo.24828281`. Please indicate whether changes were made.
