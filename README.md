@@ -38,4 +38,5 @@ python -m scripts.score_ac_v2_downstream --run-dir <path/to/frozen/runs>
 
 ## DOI
 
-An archival DOI will be added after public release.
+This artifact is archived at <https://doi.org/10.5281/zenodo.24828281>
+(Zenodo record <https://zenodo.org/records/24828281>, version `V1.001`).
