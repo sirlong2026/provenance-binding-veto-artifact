@@ -29,7 +29,7 @@ Auditability Gains Without Grounded-Correctness Gains}
 \author{Wensheng Huang\\
 School of Intelligent Engineering, Nanjing Open University, Nanjing 211200, China\\
 \texttt{wensheng.huang@njou.edu.cn} \quad ORCID: 0009-0004-5845-6665}
-\date{Working draft v12 dated 4 December 2026}
+\date{Working draft v13 dated 4 December 2026}
 
 \begin{document}
 
@@ -201,6 +201,45 @@ demonstrate role-specialized communication
 \citep{hong2024metagpt,qian2024chatdev,wu2023autogen}, but role count alone is not
 treated here as independent validation. AutoGen is cited as an arXiv preprint.
 
+\subsection{Completion authority and revision harm}
+
+Two recent studies use the advisory-versus-binding vocabulary adopted here, so
+the overlap should be stated rather than left implicit. One moves completion
+authority from the model to a checker on buggy-Python repair and isolates
+authority placement as the only varying factor across preregistered experiments
+\citep{bhatnagar2026completion}. Its binding condition raises a weak model by
+9.2 points, the gain forms a window across a seven-model capability ladder, and
+the advisory false-completion rate mediates the effect. The other treats
+reviewer override as a question of institutional jurisdiction and shows that an
+evidence gate sharply reduces corruption of correct proposals while retaining
+most repairs, with the residual corruption depending on the reviewer model
+\citep{ali2026overrule}. Both are preprints and are cited as such.
+
+The present study differs in direction and in structure. Its binding veto
+condition lowers grounded correctness rather than raising it, so the result is
+a contrasting case rather than a replication: the loss here comes from
+abstention being the veto action, which demotes a correct binary verdict to an
+abstention, and the loss is enumerated at claim level. Structurally, authority
+is crossed with evidence representation instead of being varied alone, so the
+same veto is observed with and without the provenance ledger. Related work on
+intrinsic self-correction reports the same harm direction in a different
+setting: revision turns 19.1\% of initially correct answers wrong for
+Llama-3.1-8B on GSM8K, and a controlled study compares keeping the initial
+answer, always accepting the revision, and selective invocation
+\citep{zhang2026revisions}. The transition accounting used here follows that
+framing but operates on a forced-reset evidence transport rather than on a
+revision of the model's own answer.
+
+On attribution granularity, enforcing sentence-level citations is reported to
+forfeit 2--97\% of attainable attribution quality while leaving overall answer
+correctness essentially unchanged, which is the same separation of objectives
+seen here \citep{wang2026granularity}. That study varies citation granularity
+across four model scales, whereas the present study holds granularity fixed and
+varies the transport of evidence across a reset. The shared observation is that
+auditability and correctness are separable design objectives; the mechanism
+tested here is evidence transport under a forced restart, and the reported
+decomposition of abstention migration is specific to that mechanism.
+
 \subsection{The increment tested here}
 
 The contribution is the controlled intersection, not a new component: one fixed
@@ -252,8 +291,8 @@ reported proportions directly.
 
 \subsection{Positioning matrix}
 
-The matrix summarizes representative verified sources and the present controlled
-contrast. It is a positioning aid, not a systematic review.
+Table~\ref{tab:gap-matrix} summarizes representative verified sources and the
+present controlled contrast. It is a positioning aid, not a systematic review.
 
 \begingroup
 \setlength{\tabcolsep}{4pt}
@@ -298,6 +337,8 @@ prompts, scoring rules, claim IDs, or evidence pools.
 Each downstream condition is aligned on the same 60 claims, and repeat rows are
 analyzed separately.
 \input{figures/fig1_stages.tex}
+Figure~\ref{fig:stages} shows the three executions on the same 60 claims,
+including the earlier execution retained under the first protocol version.
 The design varies evidence representation and decision authority, not the
 backbone, evidence pool, evidence order, label mapping, or forced-restart
 schedule. It uses familiar components to estimate their separate behavior under
@@ -305,6 +346,9 @@ one explicitly controlled failure mode.
 
 \subsection{Stage 1 precursor conditions A--E}
 \label{sec:conditions}
+
+Table~\ref{tab:conditions} lists every executed condition with its model
+invocations per claim.
 
 \begin{table}[htbp]
 \centering
@@ -553,6 +597,7 @@ and the held-out 20 claims were not used for the pilot Gate.
 The downstream mechanism study also uses only the same 60 pilot claims; it does
 not consume the held-out 20 claims or the frozen 300-claim full-study ID set.
 Its separate authorization sidecar records \texttt{stage2\_authorized=false}.
+Table~\ref{tab:sampling} records the frozen sampling and the split isolation.
 
 \begin{table}[htbp]
 \centering
@@ -826,7 +871,7 @@ unused for inference, balanced as 150 SUPPORT and 150 CONTRADICT.
 \label{sec:gate}
 
 D versus A is the sole primary comparison for continuation.
-All four criteria below must be satisfied simultaneously.
+All four criteria in Table~\ref{tab:gate} must be satisfied simultaneously.
 Thresholds are decision rules, not observed effects.
 
 \begin{table}[htbp]
@@ -935,6 +980,9 @@ AUTH\_PL\_VETO & 35 [44.9, 70.9] & 58 & 49 & 0.9500 & 143,266 \\
 \end{tabularx}
 \end{table}
 
+Table~\ref{tab:coverage-validity} reports decision coverage, JSON validity,
+and the unsupported decision rate for every arm.
+
 \begin{table}[htbp]
 \centering
 \scriptsize
@@ -962,7 +1010,13 @@ PL\_VETO & 49/60 [69.6, 90.5] & 58/60 [88.5, 99.6] & 1/49 [0.1, 10.9] \\
 \end{tabularx}
 \end{table}
 \input{figures/fig2_grounded.tex}
+Figure~\ref{fig:grounded} plots grounded correctness per condition with
+two-sided 95\% intervals, and is the figure to read alongside the contrasts
+below.
+
 \subsection{Prespecified downstream contrasts}
+
+Table~\ref{tab:v2-contrasts} reports the three prespecified paired contrasts.
 
 \begin{table}[htbp]
 \centering
@@ -1013,7 +1067,8 @@ not evidence of equivalence.
 The authority arms add a finalizer call that can see the worker draft, which the
 transport arms do not have. Comparing each advisory arm with VT3 isolates that
 addition. Both contrasts are post hoc, were not prespecified, and are reported as
-exploratory and unadjusted.
+exploratory and unadjusted. Table~\ref{tab:post-hoc} reports both contrasts
+together with the ledger-visibility contrast between the two advisory arms.
 
 \begin{table}[htbp]
 \centering
@@ -1049,6 +1104,9 @@ with four tests gives 0.0312, 0.0624, 0.1250, and 0.5000 for the ordered p-value
 
 \subsection{Secondary, diagnostic, and sensitivity contrasts}
 \label{sec:secondary}
+
+Table~\ref{tab:secondary} collects the secondary and diagnostic paired
+contrasts, all unadjusted and exploratory.
 
 \begin{table}[htbp]
 \centering
@@ -1111,7 +1169,8 @@ at the level of individual citations.
 Relative to VT0, verdict transport failures numbered 16/60 for VT1, 18/60 for
 VT2, 19/60 for VT3, and 12/60 for VT4. These counts include the two
 dependency-blocked claims in every arm and exclude citation-only changes.
-Table~\ref{tab:v2-transport-failures} separates the failure types.
+Table~\ref{tab:v2-transport-failures} separates the failure types, and
+Figure~\ref{fig:transport-failures} shows their composition relative to VT0.
 
 \begin{table}[htbp]
 \centering
