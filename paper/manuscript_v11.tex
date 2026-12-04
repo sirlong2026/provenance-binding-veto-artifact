@@ -29,7 +29,7 @@ Auditability Gains Without Grounded-Correctness Gains}
 \author{Wensheng Huang\\
 School of Intelligent Engineering, Nanjing Open University, Nanjing 211200, China\\
 \texttt{wensheng.huang@njou.edu.cn} \quad ORCID: 0009-0004-5845-6665}
-\date{Working draft v10 dated 4 December 2026}
+\date{Working draft v11 dated 4 December 2026}
 
 \begin{document}
 
@@ -212,6 +212,43 @@ correctness and identifies how authority converts verifier behavior into final
 outcomes. The paper does not claim that prior work lacks external memory,
 provenance, verification, or criticism, and it does not rank general agent
 architectures.
+
+\subsection{Why published SciFact results are not directly comparable}
+\label{sec:not-comparable}
+
+The reported numbers are not comparable with published results on SciFact
+\citep{wadden2020scifact}, its open-domain extension
+\citep{wadden2022scifactopen}, or full-document weak-supervision systems
+\citep{wadden2022multivers}, and no ranking against those systems is claimed
+or implied. Three structural differences make a direct comparison invalid.
+
+First, the evidence pool is different. Each claim here receives its gold
+evidence abstracts plus exactly two embedding-selected distractors, fixed
+before the pilot and held constant across conditions
+(Section~\ref{sec:evidence-pool}). Published SciFact systems instead score
+against the full candidate corpus, so their input difficulty and their
+distractor density are properties of the whole collection rather than of a
+three-abstract pool.
+
+Second, there is no retrieval. The pool is supplied directly to every
+condition, so retrieval recall, ranking quality, and retrieval or tool
+failure are outside the scope of this study. Systems that retrieve over a
+corpus therefore answer a different question, in which evidence selection is
+itself a measured component.
+
+Third, the label space is a binary subset. NEI claims and ambiguous cases are
+excluded and CONTRADICT is mapped to REFUTE
+(Section~\ref{sec:sampling}), whereas the SciFact task and its published
+evaluations are three-way over SUPPORT, CONTRADICT, and NEI. A binary subset
+removes the abstention option that drives much of the published error
+analysis, so label-level agreement rates are not on the same scale.
+
+The study is therefore positioned as a controlled mechanism contrast on a
+fixed 60-claim subset, not as a SciFact system result. The frozen claim IDs,
+evidence manifests, and split seeds are released so that the subset can be
+identified exactly, and any future comparison should restate the pool,
+retrieval, and label-space differences above rather than compare the
+reported proportions directly.
 
 \subsection{Positioning matrix}
 
