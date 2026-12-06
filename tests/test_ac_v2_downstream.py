@@ -32,6 +32,15 @@ from scripts.score_ac_v2_downstream import (
 )
 
 
+# The frozen pilot records carry SciFact-derived text and are not redistributed,
+# so a test that reads them is skipped where they are absent.
+needs_frozen_pilot_records = unittest.skipUnless(
+    (ROOT / "results" / "ac_v2" / "pilot" / "canonical.jsonl").exists()
+    and (ROOT / "results" / "ac_v2" / "pilot" / "gate.json").exists(),
+    "needs the frozen pilot records, which are not redistributed",
+)
+
+
 class FakeClient:
     model = "test-model"
     model_digest = "test-digest"
@@ -443,6 +452,7 @@ class AcV2DownstreamTests(unittest.TestCase):
                              ["dependency_blocked_records"], 1)
             self.assertEqual(summary["model_calls"], 0)
 
+    @needs_frozen_pilot_records
     def test_downstream_sidecar_binds_gate_and_canonical_hashes(self):
         downstream = copy.deepcopy(self.downstream)
         downstream["pilot_gate_path"] = "results/ac_v2/pilot/gate.json"

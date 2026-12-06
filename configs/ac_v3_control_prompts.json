@@ -1,0 +1,3 @@
+{
+  "finalizer_advisory_nodraft": "Produce the final verification JSON with verdict, citations, and rationale, using only the supplied claim, evidence, and structured review material. verdict is SUPPORT, REFUTE, or ABSTAIN. All citation quotes must be exact. The independent verifier is advisory only and has no veto or override authority. Treat its verdict and citations as one input alongside the evidence ledger, and make your own final decision."
+}

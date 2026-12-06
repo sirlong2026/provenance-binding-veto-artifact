@@ -1,0 +1,640 @@
+{
+  "stage": "v3_control",
+  "post_hoc": true,
+  "stage2_authorized": false,
+  "control_condition": "AUTH_PL_ADV_NODRAFT",
+  "reading": {
+    "G_min": 39,
+    "reading": "The extra finalizer call reproduces the gain without the draft; draft access is not required for it.",
+    "grounded_correct": 39
+  },
+  "conditions": {
+    "AUTH_PL_ADV_NODRAFT": {
+      "n": 60,
+      "valid_decisions": 54,
+      "correct_count": 41,
+      "grounded_count": 39,
+      "unsupported_decisions": 2,
+      "repairs": 39,
+      "damages": 0,
+      "grounded_accuracy": 0.65,
+      "grounded_accuracy_ci": [
+        0.5159719906294331,
+        0.76867357785154
+      ],
+      "decision_coverage": 0.9,
+      "decision_coverage_ci": [
+        0.7949422632919361,
+        0.962408730891434
+      ],
+      "unsupported_decision_rate": 0.037037037037037035,
+      "unsupported_decision_rate_ci": [
+        0.004517256294460498,
+        0.12747177223094733
+      ],
+      "mean_gold_doc_coverage": 0.9333333333333333,
+      "json_valid_rate": 0.9666666666666667,
+      "json_valid_rate_ci": [
+        0.8847189555807483,
+        0.9959373753579065
+      ],
+      "input_tokens": 118853,
+      "output_tokens": 13753,
+      "cost": 132606.0,
+      "valid_citation_outputs": 58,
+      "verdicts": {
+        "SUPPORT": 38,
+        "REFUTE": 16,
+        "ABSTAIN": 4,
+        "null": 2
+      }
+    },
+    "VT3_PROV": {
+      "n": 60,
+      "valid_decisions": 49,
+      "correct_count": 36,
+      "grounded_count": 33,
+      "unsupported_decisions": 3,
+      "repairs": 33,
+      "damages": 0,
+      "grounded_accuracy": 0.55,
+      "grounded_accuracy_ci": [
+        0.416119145633216,
+        0.6787784765366431
+      ],
+      "decision_coverage": 0.8166666666666667,
+      "decision_coverage_ci": [
+        0.6956039452592238,
+        0.9047641770834363
+      ],
+      "unsupported_decision_rate": 0.061224489795918366,
+      "unsupported_decision_rate_ci": [
+        0.012808421318278853,
+        0.16865890070230113
+      ],
+      "mean_gold_doc_coverage": 0.9166666666666666,
+      "json_valid_rate": 0.9666666666666667,
+      "json_valid_rate_ci": [
+        0.8847189555807483,
+        0.9959373753579065
+      ],
+      "input_tokens": 41737,
+      "output_tokens": 9964,
+      "cost": 51701.0,
+      "valid_citation_outputs": 58,
+      "verdicts": {
+        "SUPPORT": 38,
+        "REFUTE": 11,
+        "ABSTAIN": 9,
+        "null": 2
+      }
+    },
+    "AUTH_NL_ADV": {
+      "n": 60,
+      "valid_decisions": 54,
+      "correct_count": 42,
+      "grounded_count": 40,
+      "unsupported_decisions": 2,
+      "repairs": 40,
+      "damages": 0,
+      "grounded_accuracy": 0.6666666666666666,
+      "grounded_accuracy_ci": [
+        0.5331273252571695,
+        0.7831305545688296
+      ],
+      "decision_coverage": 0.9,
+      "decision_coverage_ci": [
+        0.7949422632919361,
+        0.962408730891434
+      ],
+      "unsupported_decision_rate": 0.037037037037037035,
+      "unsupported_decision_rate_ci": [
+        0.004517256294460498,
+        0.12747177223094733
+      ],
+      "mean_gold_doc_coverage": 0.9166666666666666,
+      "json_valid_rate": 0.9666666666666667,
+      "json_valid_rate_ci": [
+        0.8847189555807483,
+        0.9959373753579065
+      ],
+      "input_tokens": 101095,
+      "output_tokens": 13619,
+      "cost": 114714.0,
+      "valid_citation_outputs": 57,
+      "verdicts": {
+        "SUPPORT": 37,
+        "REFUTE": 17,
+        "ABSTAIN": 4,
+        "null": 2
+      }
+    },
+    "AUTH_PL_ADV": {
+      "n": 60,
+      "valid_decisions": 54,
+      "correct_count": 42,
+      "grounded_count": 41,
+      "unsupported_decisions": 1,
+      "repairs": 41,
+      "damages": 0,
+      "grounded_accuracy": 0.6833333333333333,
+      "grounded_accuracy_ci": [
+        0.5504403122359476,
+        0.7974244928810283
+      ],
+      "decision_coverage": 0.9,
+      "decision_coverage_ci": [
+        0.7949422632919361,
+        0.962408730891434
+      ],
+      "unsupported_decision_rate": 0.018518518518518517,
+      "unsupported_decision_rate_ci": [
+        0.00046873840381796036,
+        0.09891515950785124
+      ],
+      "mean_gold_doc_coverage": 0.95,
+      "json_valid_rate": 0.9666666666666667,
+      "json_valid_rate_ci": [
+        0.8847189555807483,
+        0.9959373753579065
+      ],
+      "input_tokens": 130352,
+      "output_tokens": 13390,
+      "cost": 143742.0,
+      "valid_citation_outputs": 58,
+      "verdicts": {
+        "SUPPORT": 37,
+        "REFUTE": 17,
+        "ABSTAIN": 4,
+        "null": 2
+      }
+    }
+  },
+  "contrasts": {
+    "AUTH_PL_ADV_NODRAFT_vs_VT3_PROV": {
+      "n": 60,
+      "treatment_successes": 39,
+      "control_successes": 33,
+      "difference": 0.1,
+      "treatment_only": 7,
+      "control_only": 1,
+      "p_value": 0.0703125
+    },
+    "AUTH_PL_ADV_NODRAFT_vs_AUTH_PL_ADV": {
+      "n": 60,
+      "treatment_successes": 39,
+      "control_successes": 41,
+      "difference": -0.03333333333333333,
+      "treatment_only": 1,
+      "control_only": 3,
+      "p_value": 0.625
+    }
+  },
+  "transitions": {
+    "AUTH_PL_ADV_NODRAFT_vs_VT3_PROV": [
+      {
+        "claim_id": 249,
+        "direction": "lost",
+        "reference_verdict": "REFUTE",
+        "treatment_verdict": "SUPPORT",
+        "reference_score": {
+          "valid_decision": true,
+          "correct_label": true,
+          "citations_valid": true,
+          "gold_citation": true,
+          "gold_docs_cited": 1,
+          "gold_doc_coverage": 1.0,
+          "grounded_correct": true,
+          "unsupported_decision": false,
+          "citation_errors": []
+        },
+        "treatment_score": {
+          "valid_decision": true,
+          "correct_label": false,
+          "citations_valid": true,
+          "gold_citation": true,
+          "gold_docs_cited": 1,
+          "gold_doc_coverage": 1.0,
+          "grounded_correct": false,
+          "unsupported_decision": false,
+          "citation_errors": []
+        }
+      },
+      {
+        "claim_id": 415,
+        "direction": "gained",
+        "reference_verdict": "SUPPORT",
+        "treatment_verdict": "SUPPORT",
+        "reference_score": {
+          "valid_decision": true,
+          "correct_label": true,
+          "citations_valid": true,
+          "gold_citation": false,
+          "gold_docs_cited": 0,
+          "gold_doc_coverage": 0.0,
+          "grounded_correct": false,
+          "unsupported_decision": true,
+          "citation_errors": []
+        },
+        "treatment_score": {
+          "valid_decision": true,
+          "correct_label": true,
+          "citations_valid": true,
+          "gold_citation": true,
+          "gold_docs_cited": 1,
+          "gold_doc_coverage": 1.0,
+          "grounded_correct": true,
+          "unsupported_decision": false,
+          "citation_errors": []
+        }
+      },
+      {
+        "claim_id": 516,
+        "direction": "gained",
+        "reference_verdict": "ABSTAIN",
+        "treatment_verdict": "REFUTE",
+        "reference_score": {
+          "valid_decision": false,
+          "correct_label": false,
+          "citations_valid": true,
+          "gold_citation": true,
+          "gold_docs_cited": 1,
+          "gold_doc_coverage": 1.0,
+          "grounded_correct": false,
+          "unsupported_decision": false,
+          "citation_errors": []
+        },
+        "treatment_score": {
+          "valid_decision": true,
+          "correct_label": true,
+          "citations_valid": true,
+          "gold_citation": true,
+          "gold_docs_cited": 1,
+          "gold_doc_coverage": 1.0,
+          "grounded_correct": true,
+          "unsupported_decision": false,
+          "citation_errors": []
+        }
+      },
+      {
+        "claim_id": 598,
+        "direction": "gained",
+        "reference_verdict": "ABSTAIN",
+        "treatment_verdict": "REFUTE",
+        "reference_score": {
+          "valid_decision": false,
+          "correct_label": false,
+          "citations_valid": true,
+          "gold_citation": true,
+          "gold_docs_cited": 1,
+          "gold_doc_coverage": 1.0,
+          "grounded_correct": false,
+          "unsupported_decision": false,
+          "citation_errors": []
+        },
+        "treatment_score": {
+          "valid_decision": true,
+          "correct_label": true,
+          "citations_valid": true,
+          "gold_citation": true,
+          "gold_docs_cited": 1,
+          "gold_doc_coverage": 1.0,
+          "grounded_correct": true,
+          "unsupported_decision": false,
+          "citation_errors": []
+        }
+      },
+      {
+        "claim_id": 743,
+        "direction": "gained",
+        "reference_verdict": "ABSTAIN",
+        "treatment_verdict": "REFUTE",
+        "reference_score": {
+          "valid_decision": false,
+          "correct_label": false,
+          "citations_valid": true,
+          "gold_citation": true,
+          "gold_docs_cited": 1,
+          "gold_doc_coverage": 1.0,
+          "grounded_correct": false,
+          "unsupported_decision": false,
+          "citation_errors": []
+        },
+        "treatment_score": {
+          "valid_decision": true,
+          "correct_label": true,
+          "citations_valid": true,
+          "gold_citation": true,
+          "gold_docs_cited": 1,
+          "gold_doc_coverage": 1.0,
+          "grounded_correct": true,
+          "unsupported_decision": false,
+          "citation_errors": []
+        }
+      },
+      {
+        "claim_id": 811,
+        "direction": "gained",
+        "reference_verdict": "ABSTAIN",
+        "treatment_verdict": "REFUTE",
+        "reference_score": {
+          "valid_decision": false,
+          "correct_label": false,
+          "citations_valid": true,
+          "gold_citation": true,
+          "gold_docs_cited": 1,
+          "gold_doc_coverage": 1.0,
+          "grounded_correct": false,
+          "unsupported_decision": false,
+          "citation_errors": []
+        },
+        "treatment_score": {
+          "valid_decision": true,
+          "correct_label": true,
+          "citations_valid": true,
+          "gold_citation": true,
+          "gold_docs_cited": 1,
+          "gold_doc_coverage": 1.0,
+          "grounded_correct": true,
+          "unsupported_decision": false,
+          "citation_errors": []
+        }
+      },
+      {
+        "claim_id": 922,
+        "direction": "gained",
+        "reference_verdict": "SUPPORT",
+        "treatment_verdict": "REFUTE",
+        "reference_score": {
+          "valid_decision": true,
+          "correct_label": false,
+          "citations_valid": true,
+          "gold_citation": true,
+          "gold_docs_cited": 1,
+          "gold_doc_coverage": 1.0,
+          "grounded_correct": false,
+          "unsupported_decision": false,
+          "citation_errors": []
+        },
+        "treatment_score": {
+          "valid_decision": true,
+          "correct_label": true,
+          "citations_valid": true,
+          "gold_citation": true,
+          "gold_docs_cited": 1,
+          "gold_doc_coverage": 1.0,
+          "grounded_correct": true,
+          "unsupported_decision": false,
+          "citation_errors": []
+        }
+      },
+      {
+        "claim_id": 1320,
+        "direction": "gained",
+        "reference_verdict": "ABSTAIN",
+        "treatment_verdict": "REFUTE",
+        "reference_score": {
+          "valid_decision": false,
+          "correct_label": false,
+          "citations_valid": true,
+          "gold_citation": true,
+          "gold_docs_cited": 1,
+          "gold_doc_coverage": 1.0,
+          "grounded_correct": false,
+          "unsupported_decision": false,
+          "citation_errors": []
+        },
+        "treatment_score": {
+          "valid_decision": true,
+          "correct_label": true,
+          "citations_valid": true,
+          "gold_citation": true,
+          "gold_docs_cited": 1,
+          "gold_doc_coverage": 1.0,
+          "grounded_correct": true,
+          "unsupported_decision": false,
+          "citation_errors": []
+        }
+      }
+    ],
+    "AUTH_PL_ADV_NODRAFT_vs_AUTH_PL_ADV": [
+      {
+        "claim_id": 249,
+        "direction": "lost",
+        "reference_verdict": "REFUTE",
+        "treatment_verdict": "SUPPORT",
+        "reference_score": {
+          "valid_decision": true,
+          "correct_label": true,
+          "citations_valid": true,
+          "gold_citation": true,
+          "gold_docs_cited": 1,
+          "gold_doc_coverage": 1.0,
+          "grounded_correct": true,
+          "unsupported_decision": false,
+          "citation_errors": []
+        },
+        "treatment_score": {
+          "valid_decision": true,
+          "correct_label": false,
+          "citations_valid": true,
+          "gold_citation": true,
+          "gold_docs_cited": 1,
+          "gold_doc_coverage": 1.0,
+          "grounded_correct": false,
+          "unsupported_decision": false,
+          "citation_errors": []
+        }
+      },
+      {
+        "claim_id": 598,
+        "direction": "gained",
+        "reference_verdict": "ABSTAIN",
+        "treatment_verdict": "REFUTE",
+        "reference_score": {
+          "valid_decision": false,
+          "correct_label": false,
+          "citations_valid": true,
+          "gold_citation": true,
+          "gold_docs_cited": 1,
+          "gold_doc_coverage": 1.0,
+          "grounded_correct": false,
+          "unsupported_decision": false,
+          "citation_errors": []
+        },
+        "treatment_score": {
+          "valid_decision": true,
+          "correct_label": true,
+          "citations_valid": true,
+          "gold_citation": true,
+          "gold_docs_cited": 1,
+          "gold_doc_coverage": 1.0,
+          "grounded_correct": true,
+          "unsupported_decision": false,
+          "citation_errors": []
+        }
+      },
+      {
+        "claim_id": 1274,
+        "direction": "lost",
+        "reference_verdict": "SUPPORT",
+        "treatment_verdict": "SUPPORT",
+        "reference_score": {
+          "valid_decision": true,
+          "correct_label": true,
+          "citations_valid": true,
+          "gold_citation": true,
+          "gold_docs_cited": 1,
+          "gold_doc_coverage": 1.0,
+          "grounded_correct": true,
+          "unsupported_decision": false,
+          "citation_errors": []
+        },
+        "treatment_score": {
+          "valid_decision": true,
+          "correct_label": true,
+          "citations_valid": true,
+          "gold_citation": false,
+          "gold_docs_cited": 0,
+          "gold_doc_coverage": 0.0,
+          "grounded_correct": false,
+          "unsupported_decision": true,
+          "citation_errors": []
+        }
+      },
+      {
+        "claim_id": 1303,
+        "direction": "lost",
+        "reference_verdict": "REFUTE",
+        "treatment_verdict": "ABSTAIN",
+        "reference_score": {
+          "valid_decision": true,
+          "correct_label": true,
+          "citations_valid": true,
+          "gold_citation": true,
+          "gold_docs_cited": 1,
+          "gold_doc_coverage": 1.0,
+          "grounded_correct": true,
+          "unsupported_decision": false,
+          "citation_errors": []
+        },
+        "treatment_score": {
+          "valid_decision": false,
+          "correct_label": false,
+          "citations_valid": true,
+          "gold_citation": true,
+          "gold_docs_cited": 1,
+          "gold_doc_coverage": 1.0,
+          "grounded_correct": false,
+          "unsupported_decision": false,
+          "citation_errors": []
+        }
+      }
+    ]
+  },
+  "reference_reproduction": {
+    "frozen_arms_rescored_to_released_counts": true,
+    "fields_checked": [
+      "n",
+      "valid_decisions",
+      "correct_count",
+      "grounded_count",
+      "unsupported_decisions",
+      "mean_gold_doc_coverage",
+      "input_tokens",
+      "output_tokens",
+      "grounded_accuracy_ci",
+      "decision_coverage"
+    ]
+  },
+  "runtime_bridge": {
+    "passed": true,
+    "claims": 20,
+    "matches": {
+      "same_input": 20,
+      "valid": 20,
+      "verdict": 20,
+      "citations": 20,
+      "rationale": 19,
+      "content": 19
+    },
+    "ollama_version": "0.40.19"
+  },
+  "integrity": {
+    "complete": true,
+    "records": 60,
+    "valid_outputs": 58,
+    "dependency_blocked_records": 2,
+    "new_control_model_calls": 58,
+    "requests_verified": true,
+    "draft_withheld_verified": true,
+    "runtime_bridge_recomputed_passed": true,
+    "earlier_attempt_snapshots": [
+      "control_runs_attempt1.jsonl"
+    ],
+    "transport_repeats": [
+      {
+        "claim_id": 533,
+        "snapshot": "control_runs_attempt1.jsonl",
+        "error": "timed out",
+        "elapsed_seconds": 1813.8751829999965,
+        "runner_sha256": "9571378429dd0f234dff4b9adc4044d3fcc2d2f13499e594017b4d7b03e14fc7"
+      }
+    ],
+    "model_requests_issued": 59,
+    "runner_sha256": {
+      "9571378429dd0f234dff4b9adc4044d3fcc2d2f13499e594017b4d7b03e14fc7": 59,
+      "a584d34b00ab9d3118aa9e44dda9e187896ff6d81ade09e481e259441b92fcb5": 1,
+      "a5bf7799d2fe95eb7898b210770bff09a1bc040991e4e9e553955e0a055dfa45": 20
+    }
+  },
+  "call_counts": {
+    "new_control_model_calls": 58,
+    "bridge_model_calls": 20,
+    "scoring_model_calls": 0
+  },
+  "fingerprints": {
+    "model": "qwen2.5:7b-instruct-q4_K_M",
+    "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "protocol_sha256": "9ff63a4d2cb18345f83b00aca6dec844881b9c538db69ffea0559ded0d6f11c0",
+    "downstream_protocol_sha256": "51871acb31db7bebcdef61ab759b8e37542209076f3a75086cdca4fdbd85259e",
+    "prompts_sha256": "d2dec184e234eb7e081c9b5533fefb8767f7af992932f9b18a7118d892bb55eb",
+    "control_protocol_sha256": "f62a3f1039ffc74c5f1f38fda09686b4e1ffd586c0e25064583ad5f2ae58bc6b",
+    "control_prompts_sha256": "838f9e66ae68c82486ba044733137584079221f4b5f47cc8c33a01ed15a67620",
+    "ollama_version": "0.40.19",
+    "scorer_sha256": "3f2489059c94c468b35485a3f4abcc1322440f25d26ef74cc568e3b132a9db94"
+  },
+  "analysis_plan": {
+    "outcome": "grounded correctness under the frozen scoring rule (scripts.score_pilot.score_runs)",
+    "primary_denominator": "all 60 claims including dependency-blocked records",
+    "test": "exact two-sided McNemar on discordant pairs, unadjusted",
+    "contrasts": [
+      "AUTH_PL_ADV_NODRAFT versus VT3_PROV",
+      "AUTH_PL_ADV_NODRAFT versus AUTH_PL_ADV"
+    ],
+    "reference_counts": {
+      "VT3_PROV": 33,
+      "AUTH_PL_ADV": 41
+    },
+    "interpretation_rule": {
+      "quantity": "grounded-correct count G of AUTH_PL_ADV_NODRAFT out of 60",
+      "bands": [
+        {
+          "G_max": 35,
+          "reading": "The extra finalizer call without the draft does not reproduce the advisory gain; access to the worker draft is required for it."
+        },
+        {
+          "G_min": 36,
+          "G_max": 38,
+          "reading": "Partial: the extra call without the draft recovers part of the gain and draft access the remainder."
+        },
+        {
+          "G_min": 39,
+          "reading": "The extra finalizer call reproduces the gain without the draft; draft access is not required for it."
+        }
+      ],
+      "note": "Bands lie within two cases of the two reference counts. They are descriptive and were fixed before execution; exact p-values are reported but do not decide the reading."
+    },
+    "reported_regardless_of_outcome": true
+  }
+}

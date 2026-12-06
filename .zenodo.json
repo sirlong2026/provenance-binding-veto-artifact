@@ -1,6 +1,6 @@
 {
-  "title": "Reproduction artifact for \"Provenance-Linked Evidence and Binding Veto: Auditability Gains Without Grounded-Correctness Gains\"",
-  "description": "<p>Reproduction artifact for the manuscript <em>Provenance-Linked Evidence and Binding Veto: Auditability Gains Without Grounded-Correctness Gains</em>.</p><p>The study is an exploratory 60-claim mechanism study of scientific claim verification after a forced context reset, using the SciFact dataset and a local Qwen2.5-7B-Instruct backbone. The artifact contains the frozen analysis configurations and prompts, the runner, scoring, attribution, power-analysis and audit scripts, the test suite (156 tests plus 12 subtests), the recomputed score table and integrity checks, the exact McNemar power analysis, the 20-claim citation audit summary, the reproduction check record, and the manuscript source.</p><p>Every file listed in <code>SHA256SUMS.txt</code> passes <code>sha256sum -c</code> on a clean clone. Re-scoring from the frozen run records reproduces the released score and integrity files byte for byte.</p><p>The frozen run records themselves are not redistributed because they contain SciFact-derived evidence text whose redistribution requires a separate rights review.</p>",
+  "title": "Reproduction artifact for \"Provenance-Linked Evidence and Binding Veto: Auditability Gains Without Detectable Grounded-Correctness Gains\"",
+  "description": "<p>Reproduction artifact for the manuscript <em>Provenance-Linked Evidence and Binding Veto: Auditability Gains Without Detectable Grounded-Correctness Gains</em>.</p><p>The study is an exploratory 60-claim mechanism study of scientific claim verification after a forced context reset, using the SciFact dataset and a local Qwen2.5-7B-Instruct backbone. The artifact contains the frozen analysis configurations and prompts, the runner, scoring, attribution, power-analysis and audit scripts, the test suite (201 tests plus 18 subtests; 20 of the tests read the frozen run records and are skipped where those records are absent), the recomputed score table and integrity checks, the exact McNemar power analysis, the 20-claim citation audit summary, the reproduction check record, the post hoc control arm with its authorization record and summary, and the manuscript source.</p><p>Every file listed in <code>SHA256SUMS.txt</code> passes <code>sha256sum -c</code> on a clean clone. Re-scoring from the frozen run records reproduces the released score and integrity files byte for byte, and the evidence pool can be rebuilt from the official SciFact release and checked against published digests.</p><p>The frozen run records themselves are not redistributed because they contain SciFact-derived evidence text whose redistribution requires a separate rights review.</p>",
   "creators": [
     {
       "name": "Huang, Wensheng",
@@ -23,6 +23,6 @@
     "SciFact",
     "reproducibility artifact"
   ],
-  "version": "V1.002",
+  "version": "V1.003",
   "language": "eng"
 }

@@ -1,0 +1,23 @@
+{
+  "metrics": {
+    "n_claims": 60,
+    "schema_valid_rate": 0.9666666666666667,
+    "fully_convertible_rate": 0.9666666666666667,
+    "nonempty_ledger_rate": 0.9666666666666667,
+    "ledger_quote_exact_rate": 1.0,
+    "citation_quote_exact_rate": 1.0,
+    "retryable_failure_rate": 0.0
+  },
+  "checks": {
+    "expected_claim_count": true,
+    "schema_valid_rate": true,
+    "fully_convertible_rate": true,
+    "nonempty_ledger_rate": true,
+    "ledger_quote_exact_rate": true,
+    "citation_quote_exact_rate": true,
+    "retryable_failure_rate": true
+  },
+  "passed": true,
+  "decision": "ELIGIBLE_FOR_EXPLICIT_DOWNSTREAM_APPROVAL",
+  "model_calls": 0
+}

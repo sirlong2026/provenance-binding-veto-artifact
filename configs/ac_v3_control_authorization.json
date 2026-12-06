@@ -1,0 +1,132 @@
+{
+  "version": 1,
+  "name": "ac_v3_control_authorization",
+  "status": "control_authorized",
+  "approved_date": "2026-12-05",
+  "authorization_source": "explicit_user_approval",
+  "user_approval_text": "补一个对照臂 ——finalizer 拿到 verifier 输出但看不到 worker 草稿",
+  "authorized": true,
+  "post_hoc": true,
+  "scope": "Post hoc control arm AUTH_PL_ADV_NODRAFT on the same 60 pilot claims, preceded by a 20-claim runtime bridge that replays frozen AUTH_PL_ADV calls",
+  "motivation": "The advisory finalizer arms add a call that also sees the worker draft, so the frozen study cannot separate the effect of an extra finalizer call from access to that draft.",
+  "stage2_authorized": false,
+  "stage2_note": "The 300-claim full split remains locked and requires separate explicit authorization.",
+  "base": {
+    "v2_protocol": "configs/ac_v2_protocol.json",
+    "v2_protocol_sha256": "9ff63a4d2cb18345f83b00aca6dec844881b9c538db69ffea0559ded0d6f11c0",
+    "downstream_authorization": "configs/ac_v2_downstream_authorization.json",
+    "downstream_content_digest": "51871acb31db7bebcdef61ab759b8e37542209076f3a75086cdca4fdbd85259e",
+    "frozen_prompts": "configs/ac_prompts.json",
+    "frozen_prompts_sha256": "d2dec184e234eb7e081c9b5533fefb8767f7af992932f9b18a7118d892bb55eb",
+    "model_config": "configs/ac_model.yaml",
+    "model_config_sha256": "b64a5899f0e6f7ec6e5739c70f89bace7afb8c7fcd6f4d577f8328a18534f0dd",
+    "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "frozen_runner": "scripts/run_ac_v2_downstream.py",
+    "frozen_runner_sha256": "a5bf7799d2fe95eb7898b210770bff09a1bc040991e4e9e553955e0a055dfa45",
+    "frozen_canonical": "results/ac_v2/pilot/canonical.jsonl",
+    "frozen_canonical_sha256": "70dcd749bd6a1219bc09227cfccabb8610e3a6a4ca909ec010db25f17c28c015",
+    "frozen_transport_runs": "results/ac_v2/downstream/transport_runs.jsonl",
+    "frozen_transport_runs_sha256": "ceb3ea05266aeadc046d744ed7cd29e32ef99fe3a9d268a1f024ca4a5b31bd7f",
+    "frozen_authority_runs": "results/ac_v2/downstream/authority_runs.jsonl",
+    "frozen_authority_runs_sha256": "d641b960dfe9d273e2fb8f112138aab1579dc9a35025eb6db3f822a27202ff62"
+  },
+  "control_prompts": "configs/ac_v3_control_prompts.json",
+  "control_prompts_sha256": "838f9e66ae68c82486ba044733137584079221f4b5f47cc8c33a01ed15a67620",
+  "arm": {
+    "name": "AUTH_PL_ADV_NODRAFT",
+    "parent_arm": "AUTH_PL_ADV",
+    "ledger_visible": true,
+    "authority": "advisory",
+    "worker_draft_visible": false,
+    "withheld_payload_keys": [
+      "worker"
+    ],
+    "system_prompt_key": "finalizer_advisory_nodraft",
+    "prompt_derivation": "The frozen finalizer_advisory prompt with the phrase 'the worker output and ' removed; 18 characters, nothing else changed.",
+    "payload_derivation": "The AUTH_PL_ADV payload (claim, raw evidence pool, verifier output, provenance ledger) without its worker key."
+  },
+  "expected_claims": 60,
+  "expected_records": {
+    "bridge": 20,
+    "control": 60
+  },
+  "dependency_blocked_claims": [
+    179,
+    971
+  ],
+  "planned_new_model_calls": {
+    "bridge": 20,
+    "control": 58
+  },
+  "maximum_planned_new_model_calls": 80,
+  "bridge": {
+    "purpose": "The frozen runs used Ollama 0.40.18. Before a later build contributes a new arm, it must reproduce frozen outputs from frozen inputs.",
+    "replayed_condition": "AUTH_PL_ADV",
+    "claim_selection": "The frozen repeat-control set: select_noise_claims(pilot ids, stage1.noise_claim_count, stage1.noise_seed).",
+    "claim_ids": [
+      48,
+      143,
+      183,
+      185,
+      239,
+      385,
+      589,
+      598,
+      692,
+      721,
+      759,
+      793,
+      873,
+      993,
+      1012,
+      1180,
+      1187,
+      1274,
+      1337,
+      1352
+    ],
+    "rule": "For every replayed claim the request must equal the frozen request, the output must be valid, and verdict and citations must equal the frozen output.",
+    "on_failure": "Stop. The control arm is not run under this runtime."
+  },
+  "analysis_plan": {
+    "outcome": "grounded correctness under the frozen scoring rule (scripts.score_pilot.score_runs)",
+    "primary_denominator": "all 60 claims including dependency-blocked records",
+    "test": "exact two-sided McNemar on discordant pairs, unadjusted",
+    "contrasts": [
+      "AUTH_PL_ADV_NODRAFT versus VT3_PROV",
+      "AUTH_PL_ADV_NODRAFT versus AUTH_PL_ADV"
+    ],
+    "reference_counts": {
+      "VT3_PROV": 33,
+      "AUTH_PL_ADV": 41
+    },
+    "interpretation_rule": {
+      "quantity": "grounded-correct count G of AUTH_PL_ADV_NODRAFT out of 60",
+      "bands": [
+        {
+          "G_max": 35,
+          "reading": "The extra finalizer call without the draft does not reproduce the advisory gain; access to the worker draft is required for it."
+        },
+        {
+          "G_min": 36,
+          "G_max": 38,
+          "reading": "Partial: the extra call without the draft recovers part of the gain and draft access the remainder."
+        },
+        {
+          "G_min": 39,
+          "reading": "The extra finalizer call reproduces the gain without the draft; draft access is not required for it."
+        }
+      ],
+      "note": "Bands lie within two cases of the two reference counts. They are descriptive and were fixed before execution; exact p-values are reported but do not decide the reading."
+    },
+    "reported_regardless_of_outcome": true
+  },
+  "runtime": {
+    "frozen_runs_ollama_version": "0.40.18",
+    "control_runs_ollama_version": "0.40.19",
+    "model_digest_identical": true,
+    "note": "The served model digest equals the frozen digest and the hardware is the same machine. The inference server build differs, which is what the bridge tests."
+  },
+  "retry_policy": "transport_failures_only",
+  "preserve_model_failures": true
+}
